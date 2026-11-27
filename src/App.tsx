@@ -33,9 +33,8 @@ import { ResumeModal } from './components/ResumeModal';
 import { DeployModal } from './components/DeployModal';
 import {
   apiUrl,
-  githubApiHeaders,
-  githubApiUrl,
-  usesPublicGitHubApi,
+  githubCacheUrl,
+  usesStaticGitHubData,
 } from './utils/api';
 
 interface OAuthStatus {
@@ -62,7 +61,7 @@ export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [deployOpen, setDeployOpen] = useState(false);
 
-  // Live GitHub integration state
+  // GitHub repository data state
   const [sessionId, setSessionId] = useState<string | null>(() => {
     try {
       return window.sessionStorage.getItem('gh_portfolio_sid');
@@ -75,6 +74,7 @@ export default function App() {
   const [liveRepos, setLiveRepos] = useState<GitHubRepoSummary[]>([]);
   const [reposLoading, setReposLoading] = useState(true);
   const [reposError, setReposError] = useState<string | null>(null);
+  const [reposSnapshotAt, setReposSnapshotAt] = useState<string | null>(null);
 
   // Contact form state
   const [contactForm, setContactForm] = useState({
@@ -128,25 +128,35 @@ export default function App() {
       if (sid) headers['x-github-session'] = sid;
 
       try {
-        const res = usesPublicGitHubApi
-          ? await fetch(
-              githubApiUrl(
-                `/users/${encodeURIComponent(PROFILE.githubUsername)}/repos?sort=updated&per_page=50`
-              ),
-              { headers: githubApiHeaders }
-            )
-          : await fetch(
-              apiUrl(`/api/github/profile/${encodeURIComponent(PROFILE.githubUsername)}`),
-              { headers }
-            );
+        if (usesStaticGitHubData) {
+          const res = await fetch(githubCacheUrl('github-repos.json'));
+          if (!res.ok) {
+            throw new Error(`Repository snapshot unavailable (HTTP ${res.status}).`);
+          }
+          const snapshot = (await res.json()) as {
+            generatedAt?: string;
+            repos?: GitHubRepoSummary[];
+          };
+          if (!Array.isArray(snapshot.repos)) {
+            throw new Error('The generated GitHub repository snapshot is invalid.');
+          }
+          setLiveRepos(snapshot.repos);
+          setReposSnapshotAt(snapshot.generatedAt || null);
+          return;
+        }
+
+        const res = await fetch(
+          apiUrl(`/api/github/profile/${encodeURIComponent(PROFILE.githubUsername)}`),
+          { headers }
+        );
         const data = await res.json();
         if (!res.ok) {
           throw new Error(
             data.error || data.message || 'Unable to sync GitHub repositories.'
           );
         }
-        const repos = usesPublicGitHubApi ? data : data.repos;
-        setLiveRepos(Array.isArray(repos) ? repos : []);
+        setLiveRepos(Array.isArray(data.repos) ? data.repos : []);
+        setReposSnapshotAt(null);
       } catch (err) {
         setReposError(err instanceof Error ? err.message : 'GitHub sync unavailable.');
       } finally {
@@ -157,7 +167,7 @@ export default function App() {
   );
 
   useEffect(() => {
-    if (!usesPublicGitHubApi) void fetchOAuthStatus();
+    if (!usesStaticGitHubData) void fetchOAuthStatus();
     void fetchLiveRepos();
   }, [fetchOAuthStatus, fetchLiveRepos]);
 
@@ -210,7 +220,7 @@ export default function App() {
   const handleDisconnectOAuth = async () => {
     const headers: Record<string, string> = {};
     if (sessionId) headers['x-github-session'] = sessionId;
-    if (!usesPublicGitHubApi) {
+    if (!usesStaticGitHubData) {
       await fetch(apiUrl('/api/auth/github/logout'), { method: 'POST', headers });
     }
     setSessionId(null);
@@ -636,15 +646,15 @@ export default function App() {
             })}
           </div>
 
-          {/* Live GitHub Repositories Directory */}
+          {/* GitHub Repositories Directory */}
           <div className="mt-14 pt-10 border-t border-[#E4E4E7] dark:border-[#27272A]">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
               <div>
                 <h3 className="font-display text-xl font-semibold tracking-tight text-[#111111] dark:text-white">
-                  Live GitHub Repositories
+                  {usesStaticGitHubData ? 'GitHub Repository Snapshot' : 'Live GitHub Repositories'}
                 </h3>
                 <p className="mt-1 text-sm text-[#52525B] dark:text-[#A1A1AA]">
-                  Synced directly from{' '}
+                  {usesStaticGitHubData ? 'Snapshot from ' : 'Synced directly from '}
                   <a
                     href={PROFILE.githubUrl}
                     target="_blank"
@@ -653,7 +663,14 @@ export default function App() {
                   >
                     github.com/{PROFILE.githubUsername}
                   </a>
-                  . Select any repository to inspect its live source tree and README.
+                  {usesStaticGitHubData
+                    ? '. Select a repository to inspect its saved source tree and README.'
+                    : '. Select any repository to inspect its live source tree and README.'}
+                  {usesStaticGitHubData && reposSnapshotAt && (
+                    <span className="ml-1">
+                      Updated {new Date(reposSnapshotAt).toLocaleString()}.
+                    </span>
+                  )}
                 </p>
               </div>
               <button
@@ -663,14 +680,18 @@ export default function App() {
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA] border border-[#E4E4E7] dark:border-[#27272A] hover:text-[#111111] dark:hover:text-white rounded-lg transition-colors whitespace-nowrap cursor-pointer"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${reposLoading ? 'animate-spin' : ''}`} />
-                <span>Refresh</span>
+                <span>{usesStaticGitHubData ? 'Reload Snapshot' : 'Refresh'}</span>
               </button>
             </div>
 
             {reposLoading ? (
               <div className="flex items-center gap-2.5 py-8 text-sm text-[#71717A]">
                 <Loader2 className="h-4 w-4 animate-spin" />
-                <span>Loading repositories from GitHub...</span>
+                <span>
+                  {usesStaticGitHubData
+                    ? 'Loading repository snapshot...'
+                    : 'Loading repositories from GitHub...'}
+                </span>
               </div>
             ) : reposError ? (
               <div className="rounded-xl border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#111318] p-5 text-sm text-[#52525B] dark:text-[#A1A1AA]">

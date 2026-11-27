@@ -12,12 +12,7 @@ import {
   Loader2,
   X,
 } from 'lucide-react';
-import {
-  apiUrl,
-  githubApiHeaders,
-  githubApiUrl,
-  usesPublicGitHubApi,
-} from '../utils/api';
+import { apiUrl, githubCacheUrl, usesStaticGitHubData } from '../utils/api';
 import { MarkdownViewer } from './MarkdownViewer';
 
 export interface LightboxProject {
@@ -46,6 +41,20 @@ interface RepoDetailsResponse {
   }>;
 }
 
+interface RepositorySnapshot extends RepoDetailsResponse {
+  defaultBranch: string;
+  tree: Array<{
+    path: string;
+    type: 'blob' | 'tree' | 'commit';
+    size: number;
+  }>;
+  treeTruncated: boolean;
+}
+
+interface RepositorySnapshotResponse {
+  repository: RepositorySnapshot;
+}
+
 interface DirItem {
   name: string;
   path: string;
@@ -63,72 +72,106 @@ interface ContentsResponse {
   items?: DirItem[];
 }
 
-interface GitHubContentEntry extends DirItem {
-  html_url?: string;
-  encoding?: string;
-  content?: string;
-}
+const repositorySnapshots = new Map<string, Promise<RepositorySnapshot>>();
 
-interface GitHubCommitEntry {
-  sha?: string;
-  html_url?: string;
-  commit?: {
-    message?: string;
-    author?: {
-      date?: string;
-      name?: string | null;
-    } | null;
-  };
-}
+const fetchRepositorySnapshot = (owner: string, repo: string): Promise<RepositorySnapshot> => {
+  const key = `${owner}/${repo}`.toLowerCase();
+  const cachedRequest = repositorySnapshots.get(key);
+  if (cachedRequest) return cachedRequest;
 
-const decodeBase64Content = (content: string): string => {
-  const binary = atob(content.replace(/\s/g, ''));
-  const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
-  return new TextDecoder().decode(bytes);
+  const request = fetch(
+    githubCacheUrl(
+      `github-repositories/${owner}/${repo}.json`
+    )
+  )
+    .then(async (response) => {
+      if (!response.ok) {
+        throw new Error(`Repository snapshot unavailable (HTTP ${response.status}).`);
+      }
+      const payload = (await response.json()) as RepositorySnapshotResponse;
+      if (!payload.repository || !Array.isArray(payload.repository.tree)) {
+        throw new Error('The generated repository snapshot is invalid.');
+      }
+      return payload.repository;
+    })
+    .catch((error: unknown) => {
+      repositorySnapshots.delete(key);
+      throw error;
+    });
+
+  repositorySnapshots.set(key, request);
+  return request;
 };
 
-const fetchPublicRepoDetails = async (
+const encodePathSegments = (path: string): string =>
+  path
+    .split('/')
+    .filter(Boolean)
+    .map(encodeURIComponent)
+    .join('/');
+
+const loadCachedRepoPath = async (
   owner: string,
-  repo: string
-): Promise<RepoDetailsResponse> => {
-  const base = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
-  const [readmeRes, languagesRes, commitsRes] = await Promise.all([
-    fetch(githubApiUrl(`${base}/readme`), { headers: githubApiHeaders }),
-    fetch(githubApiUrl(`${base}/languages`), { headers: githubApiHeaders }),
-    fetch(githubApiUrl(`${base}/commits?per_page=6`), { headers: githubApiHeaders }),
-  ]);
-  const responses = [readmeRes, languagesRes, commitsRes];
-  if (!responses.some((response) => response.ok)) {
-    const failedResponse = responses.find((response) => !response.ok);
+  repo: string,
+  snapshot: RepositorySnapshot,
+  targetPath: string
+): Promise<ContentsResponse> => {
+  const normalizedPath = targetPath.split('/').filter(Boolean).join('/');
+  const exactEntry = snapshot.tree.find((entry) => entry.path === normalizedPath);
+
+  if (exactEntry?.type === 'blob') {
+    const branch = encodePathSegments(snapshot.defaultBranch);
+    const path = encodePathSegments(exactEntry.path);
+    const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${branch}/${path}`;
+    const response = await fetch(rawUrl);
+    if (!response.ok) {
+      throw new Error(`Unable to load source file (HTTP ${response.status}).`);
+    }
+    return {
+      kind: 'file',
+      name: exactEntry.path.split('/').pop(),
+      path: exactEntry.path,
+      size: exactEntry.size,
+      html_url: `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/blob/${branch}/${path}`,
+      content: await response.text(),
+    };
+  }
+
+  if (
+    normalizedPath &&
+    !exactEntry &&
+    !snapshot.tree.some((entry) => entry.path.startsWith(`${normalizedPath}/`))
+  ) {
     throw new Error(
-      `Could not load repository metadata (GitHub API ${failedResponse?.status ?? 'error'}).`
+      snapshot.treeTruncated
+        ? 'This path is not available in the truncated repository snapshot.'
+        : 'This path was not found in the repository snapshot.'
     );
   }
 
-  const readmeData = readmeRes.ok
-    ? ((await readmeRes.json()) as { content?: string; encoding?: string })
-    : null;
-  const languages = languagesRes.ok
-    ? ((await languagesRes.json()) as Record<string, number>)
-    : {};
-  const commits = commitsRes.ok
-    ? ((await commitsRes.json()) as GitHubCommitEntry[])
-    : [];
+  const prefix = normalizedPath ? `${normalizedPath}/` : '';
+  const items = new Map<string, DirItem>();
+  for (const entry of snapshot.tree) {
+    if (!entry.path.startsWith(prefix)) continue;
+    const relativePath = entry.path.slice(prefix.length);
+    if (!relativePath) continue;
 
-  return {
-    readme:
-      readmeData?.encoding === 'base64' && readmeData.content
-        ? decodeBase64Content(readmeData.content)
-        : readmeData?.content || '',
-    languages,
-    commits: commits.map((entry) => ({
-      sha: (entry.sha || '').slice(0, 7),
-      message: (entry.commit?.message || '').split('\n')[0],
-      date: entry.commit?.author?.date || '',
-      author: entry.commit?.author?.name || '',
-      html_url: entry.html_url || '',
-    })),
-  };
+    const [name, ...remainingPath] = relativePath.split('/');
+    const path = `${prefix}${name}`;
+    const isDirectory = remainingPath.length > 0 || entry.type === 'tree';
+    items.set(path, {
+      name,
+      path,
+      type: isDirectory ? 'dir' : 'file',
+      size: isDirectory ? 0 : entry.size,
+    });
+  }
+
+  const sortedItems = Array.from(items.values()).sort((a, b) => {
+    if (a.type !== b.type) return a.type === 'dir' ? -1 : 1;
+    return a.name.localeCompare(b.name);
+  });
+  return { kind: 'dir', path: normalizedPath, items: sortedItems };
 };
 
 interface ProjectLightboxProps {
@@ -201,8 +244,8 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
     const loadDetails = async () => {
       try {
         let data: RepoDetailsResponse;
-        if (usesPublicGitHubApi) {
-          data = await fetchPublicRepoDetails(owner, repo);
+        if (usesStaticGitHubData) {
+          data = await fetchRepositorySnapshot(owner, repo);
         } else {
           const res = await fetch(
             apiUrl(
@@ -241,51 +284,22 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
     setCodeLoading(true);
     setCodeError(null);
     try {
-      const encodedPath = targetPath
-        .split('/')
-        .filter(Boolean)
-        .map(encodeURIComponent)
-        .join('/');
-      const repositoryPath = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents`;
-      const url = usesPublicGitHubApi
-        ? githubApiUrl(`${repositoryPath}${encodedPath ? `/${encodedPath}` : ''}`)
-        : apiUrl(
-            `/api/github/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents?path=${encodeURIComponent(targetPath)}`
-          );
-      const res = await fetch(url, {
-        headers: usesPublicGitHubApi ? githubApiHeaders : buildHeaders(),
-      });
-      const payload: unknown = await res.json();
-      if (!res.ok) {
-        const errorData = payload as { error?: string; message?: string };
-        throw new Error(errorData.error || errorData.message || 'Unable to read repository path.');
-      }
-
       let data: ContentsResponse;
-      if (usesPublicGitHubApi) {
-        if (Array.isArray(payload)) {
-          const items = (payload as GitHubContentEntry[])
-            .map(({ name, path, type, size }) => ({ name, path, type, size }))
-            .sort((a, b) => {
-              if (a.type !== b.type) return a.type === 'dir' ? -1 : 1;
-              return a.name.localeCompare(b.name);
-            });
-          data = { kind: 'dir', path: targetPath, items };
-        } else {
-          const file = payload as GitHubContentEntry;
-          data = {
-            kind: 'file',
-            name: file.name,
-            path: file.path,
-            size: file.size,
-            html_url: file.html_url,
-            content:
-              file.encoding === 'base64' && file.content
-                ? decodeBase64Content(file.content)
-                : file.content || '',
-          };
-        }
+      if (usesStaticGitHubData) {
+        const snapshot = await fetchRepositorySnapshot(owner, repo);
+        data = await loadCachedRepoPath(owner, repo, snapshot, targetPath);
       } else {
+        const res = await fetch(
+          apiUrl(
+            `/api/github/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents?path=${encodeURIComponent(targetPath)}`
+          ),
+          { headers: buildHeaders() }
+        );
+        const payload: unknown = await res.json();
+        if (!res.ok) {
+          const errorData = payload as { error?: string; message?: string };
+          throw new Error(errorData.error || errorData.message || 'Unable to read repository path.');
+        }
         data = payload as ContentsResponse;
       }
 
@@ -492,7 +506,7 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
                   {totalBytes > 0 && (
                     <div className="mt-5 space-y-2">
                       <div className="flex items-center justify-between text-xs text-[#71717A] dark:text-[#A1A1AA]">
-                        <span>Live Repository Languages</span>
+                        <span>Repository Languages</span>
                         <span className="font-mono tabular-nums">{languageEntries.length} detected</span>
                       </div>
                       <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-[#E4E4E7] dark:bg-[#27272A]">
@@ -525,11 +539,17 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
                   {detailsLoading ? (
                     <div className="flex items-center gap-2.5 text-sm text-[#71717A]">
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      <span>Fetching live README and commits from GitHub...</span>
+                      <span>
+                        {usesStaticGitHubData
+                          ? 'Loading repository snapshot...'
+                          : 'Fetching live README and commits from GitHub...'}
+                      </span>
                     </div>
                   ) : detailsError ? (
                     <p className="text-sm text-[#71717A] dark:text-[#A1A1AA]">
-                      Live GitHub README unavailable right now ({detailsError}).
+                      {usesStaticGitHubData
+                        ? `Repository snapshot unavailable (${detailsError}).`
+                        : `Live GitHub README unavailable right now (${detailsError}).`}
                     </p>
                   ) : (
                     <>

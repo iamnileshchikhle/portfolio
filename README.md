@@ -152,8 +152,9 @@ npm run start    # Serves production bundle via server.ts
 
 Optional environment variables in `.env` (see `.env.example`):
 - `GITHUB_CLIENT_ID` & `GITHUB_CLIENT_SECRET` — enables GitHub OAuth sign-in for private repository code browsing and direct repository pushes.
+- `GITHUB_TOKEN` — optional server-side token for authenticated public GitHub API requests when running locally. Keep it in `.env`; never prefix it with `VITE_` or commit it.
 - `APP_URL` — base URL used for OAuth callback routing (`/auth/github/callback`).
-- `VITE_API_BASE_URL` — optional public backend origin for static deployments; leave unset to use GitHub's public API for repository browsing.
+- `VITE_API_BASE_URL` — optional public backend origin for static deployments. When unset, the Pages workflow generates public repository snapshots with its Actions token during the build; the token is never included in the browser bundle. Snapshots refresh daily and on each deployment.
 
 ---
 

@@ -4,6 +4,7 @@ import resumeIqCoverImage from '../assets/images/cover_interface_craft_179515894
 import muleSoftCoverImage from '../assets/images/cover_distributed_network_1795158927120.jpg';
 import systemsArchitectureCoverImage from '../assets/images/cover_systems_architecture_1795158926386.jpg';
 import profileViewerCoverImage from '../assets/images/project_profile_viewer.png';
+import { GITHUB_REPOSITORIES, GITHUB_USERNAME } from './githubConfig';
 
 export interface PortfolioMetric {
   value: string;
@@ -73,7 +74,7 @@ export interface GitHubRepoSummary {
 
 export const PROFILE = {
   name: 'Nilesh Chikhle',
-  githubUsername: 'iamnileshchikhle',
+  githubUsername: GITHUB_USERNAME,
   role: 'Senior Software Engineer · Full-Stack Development',
   availability: 'Immediate Joiner · Open to New Opportunities',
   headline: 'Architecting and modernizing enterprise BFSI and CRM platforms.',
@@ -131,8 +132,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     ],
     stack: ['TypeScript', 'React', 'Node.js', 'Express', 'Firestore', 'Stripe', 'Gemini AI'],
     coverImage: resumeIqCoverImage,
-    githubRepo: 'iamnileshchikhle/resumeiq-ai',
-    githubUrl: 'https://github.com/iamnileshchikhle/resumeiq-ai',
+    githubRepo: GITHUB_REPOSITORIES.resumeIqAi,
+    githubUrl: `https://github.com/${GITHUB_REPOSITORIES.resumeIqAi}`,
   },
   {
     id: 'mulesoft-oracle-integration',
@@ -149,8 +150,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     ],
     stack: ['MuleSoft (Mule 4)', 'Anypoint Studio', 'DataWeave 2.0', 'RAML', 'Oracle DB', 'Postman'],
     coverImage: muleSoftCoverImage,
-    githubRepo: 'iamnileshchikhle/mule-learning',
-    githubUrl: 'https://github.com/iamnileshchikhle/mule-learning',
+    githubRepo: GITHUB_REPOSITORIES.muleLearning,
+    githubUrl: `https://github.com/${GITHUB_REPOSITORIES.muleLearning}`,
   },
   {
     id: 'crm-modernization',
@@ -183,8 +184,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     ],
     stack: ['JavaScript', 'Node.js', 'Express', 'MongoDB', 'Expo', 'React Native'],
     coverImage: systemsArchitectureCoverImage,
-    githubRepo: 'iamnileshchikhle/green-room',
-    githubUrl: 'https://github.com/iamnileshchikhle/green-room',
+    githubRepo: GITHUB_REPOSITORIES.greenRoom,
+    githubUrl: `https://github.com/${GITHUB_REPOSITORIES.greenRoom}`,
   },
   {
     id: 'git-profile-explorer',
@@ -201,8 +202,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     ],
     stack: ['React 18', 'JavaScript', 'Axios', 'GitHub REST API', 'CSS'],
     coverImage: profileViewerCoverImage,
-    githubRepo: 'iamnileshchikhle/git-profile-explorer',
-    githubUrl: 'https://github.com/iamnileshchikhle/git-profile-explorer',
+    githubRepo: GITHUB_REPOSITORIES.profileExplorer,
+    githubUrl: `https://github.com/${GITHUB_REPOSITORIES.profileExplorer}`,
   },
 ];
 

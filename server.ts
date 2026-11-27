@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import type { Request, Response } from 'express';
+import { GITHUB_USERNAME } from './src/data/githubConfig.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -84,6 +85,27 @@ function getSessionFromRequest(req: Request): SessionRecord | null {
   return sessions.get(sid) || null;
 }
 
+function getConfiguredGitHubToken(): string | undefined {
+  const token = process.env.GITHUB_TOKEN?.trim();
+  return token || undefined;
+}
+
+async function getRepositoryToken(
+  req: Request,
+  owner: string,
+  repo: string
+): Promise<string | undefined> {
+  const session = getSessionFromRequest(req);
+  if (session) return session.accessToken;
+
+  const token = getConfiguredGitHubToken();
+  if (!token || owner.toLowerCase() !== GITHUB_USERNAME.toLowerCase()) return undefined;
+
+  const repositoryUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+  const repository = await fetchGitHubJson<{ private?: boolean }>(repositoryUrl, token);
+  return repository.ok && repository.data?.private === false ? token : undefined;
+}
+
 function buildGitHubHeaders(token?: string): Record<string, string> {
   const headers: Record<string, string> = {
     Accept: 'application/vnd.github+json',
@@ -101,7 +123,10 @@ async function fetchGitHubJson<T>(
   token?: string,
   cacheTtlMs = 120_000
 ): Promise<{ ok: boolean; status: number; data: T | null; error?: string; rateRemaining?: string | null }> {
-  const cacheKey = `${token ? 'auth:' : 'pub:'}${url}`;
+  const tokenKey = token
+    ? crypto.createHash('sha256').update(token).digest('hex')
+    : 'public';
+  const cacheKey = `${tokenKey}:${url}`;
   const now = Date.now();
   const cached = apiCache.get(cacheKey);
   if (cached && cached.expiresAt > now) {
@@ -118,6 +143,9 @@ async function fetchGitHubJson<T>(
       if (errJson?.message) errorMessage = errJson.message;
     } catch {
       // ignore non-json error body
+    }
+    if (!token && response.status === 403 && /rate limit/i.test(errorMessage)) {
+      errorMessage += ' Connect GitHub OAuth or set a server-side GITHUB_TOKEN in .env.';
     }
     return { ok: false, status: response.status, data: null, error: errorMessage, rateRemaining };
   }
@@ -320,7 +348,11 @@ async function createServer() {
     const session = getSessionFromRequest(req);
     const isOwnAuthenticated =
       session && session.user.login.toLowerCase() === username.toLowerCase();
-    const token = session?.accessToken;
+    const token =
+      session?.accessToken ||
+      (username.toLowerCase() === GITHUB_USERNAME.toLowerCase()
+        ? getConfiguredGitHubToken()
+        : undefined);
 
     const userUrl = isOwnAuthenticated
       ? 'https://api.github.com/user'
@@ -385,7 +417,6 @@ async function createServer() {
       return;
     }
 
-    const session = getSessionFromRequest(req);
     const encodedPath = filePath
       .split('/')
       .filter(Boolean)
@@ -394,7 +425,8 @@ async function createServer() {
     const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents${encodedPath ? `/${encodedPath}` : ''}`;
 
     try {
-      const result = await fetchGitHubJson<unknown>(url, session?.accessToken, 120_000);
+      const token = await getRepositoryToken(req, owner, repo);
+      const result = await fetchGitHubJson<unknown>(url, token, 120_000);
       if (!result.ok || !result.data) {
         res.status(result.status || 404).json({ error: result.error || 'Path not found.' });
         return;
@@ -447,11 +479,10 @@ async function createServer() {
       return;
     }
 
-    const session = getSessionFromRequest(req);
-    const token = session?.accessToken;
     const base = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
 
     try {
+      const token = await getRepositoryToken(req, owner, repo);
       const [readmeRes, langRes, commitsRes] = await Promise.all([
         fetchGitHubJson<{ content?: string; encoding?: string }>(`${base}/readme`, token, 180_000),
         fetchGitHubJson<Record<string, number>>(`${base}/languages`, token, 180_000),
