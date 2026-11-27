@@ -2,11 +2,11 @@
 
 # Hi, I'm Nilesh Chikhle
 
-### Senior Software Engineer | Full-Stack Development & API Architecture
+### Senior Software Engineer | Full-Stack Development
 
-**5 Years Experience · BFSI & Enterprise CRM · React.js · Node.js · PHP · SQL · Immediate Joiner**
+**5 Years Experience · BFSI & Enterprise CRM · PHP 8+ · React.js · Node.js · Python/FastAPI · SQL · Immediate Joiner**
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=17&pause=1200&color=2563EB&center=true&vCenter=true&width=640&lines=Senior+Software+Engineer+%7C+5+Years+Experience;React.js+%7C+Node.js+%7C+Express.js+%7C+PHP+%7C+SQL;Enterprise+BFSI+CRM+%26+API+Architecture;MuleSoft+Mule+4+%7C+Microsoft+Graph+%7C+OAuth+2.0;Immediate+Joiner+%E2%80%94+Open+to+New+Opportunities" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=17&pause=1200&color=2563EB&center=true&vCenter=true&width=640&lines=Senior+Software+Engineer+%7C+5+Years+Experience;PHP+8%2B+%7C+React.js+%7C+Node.js+%7C+Python+FastAPI;Enterprise+BFSI+CRM+%26+REST+API+Architecture;RAG+%7C+Multi-LLM+Integration+%7C+Microsoft+Graph;Immediate+Joiner+%E2%80%94+Open+to+New+Opportunities" alt="Typing SVG" />
 
 <br/>
 
@@ -32,15 +32,15 @@
 
 ## About Me
 
-I'm a **Senior Software Engineer (Immediate Joiner)** with **5 years of experience** architecting full-stack web applications, scalable REST APIs, and enterprise CRM platforms across the **BFSI domain** using **React.js, Node.js, PHP, and SQL**.
+I'm a **Senior Software Engineer** with **5 years of experience** architecting and modernizing enterprise BFSI and CRM platforms across **PHP 8+, React.js, Node.js, Python (FastAPI), and SQL**. I specialize in distributed REST APIs, database optimization, Docker, CI/CD, and RAG-based multi-LLM applications.
 
-Over 5 years at **SimpleWorks Solutions Pvt. Ltd.** (`Nov 2021 – Oct 2026`), I progressed from **Software Developer** to **Senior Software Engineer**—delivering **20+ enterprise BFSI implementations**, modernizing **50–60% of legacy CRM modules** into a decoupled React.js and Node.js stack, and leading a **team of 4 developers**. I am currently seeking my next senior engineering opportunity in full-stack development, API architecture, enterprise integration, or AI-enabled product engineering.
+At **SimpleWorks Solutions Pvt. Ltd.** (`Nov 2021 – Oct 2026`), I led a **4-developer team**, delivered **5+ CRM implementations**, modernized **50–60% of legacy UIs**, and cut reporting latency by **40%**. I also developed Python/FastAPI services for R-YaBot, a RAG application integrating multiple LLM providers and external AI services.
 
 <div align="center">
 
-| 5 Years | 20+ Live | 50–60% | 4 Engineers |
+| 5 Years | 5+ CRM | 50–60% | 4 Engineers |
 |:---:|:---:|:---:|:---:|
-| Full-Stack & API Architecture | Enterprise BFSI CRM Implementations | Legacy CRM Modules Modernized | Team Led & Mentored |
+| Full-Stack & API Engineering | Enterprise BFSI CRM Implementations | Legacy CRM UIs Modernized | Team Led & Mentored |
 
 </div>
 
@@ -49,39 +49,33 @@ Over 5 years at **SimpleWorks Solutions Pvt. Ltd.** (`Nov 2021 – Oct 2026`), I
 ## Core Technical Stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=js,ts,react,nextjs,redux,materialui,tailwind,nodejs,express,php,mysql,mongodb,aws,docker,git,github,githubactions,postman" alt="Nilesh Chikhle Tech Stack" />
+  <img src="https://skillicons.dev/icons?i=php,js,ts,python,react,redux,materialui,nodejs,express,fastapi,mysql,redis,aws,docker,nginx,git,github,githubactions,postman" alt="Nilesh Chikhle Tech Stack" />
 </p>
 
 | Domain | Technologies & Practices |
 | :--- | :--- |
-| **Languages** | `JavaScript (ES6+)` · `TypeScript` · `PHP` · `SQL` · `HTML5` · `CSS3` |
-| **Frontend** | `React.js` · `Redux` · `React Query` · `Zustand` · `Material UI` · `Tailwind CSS` |
-| **Backend & APIs** | `Node.js` · `Express.js` · `PHP MVC` · `RESTful APIs` · `Microservices` · `OAuth 2.0` · `JWT` · `Microsoft Graph API` |
-| **Databases** | `MySQL` · `Microsoft SQL Server` · `Oracle` · `MongoDB` · `Firebase Firestore` |
-| **Cloud & DevOps** | `AWS S3` · `Docker` · `CI/CD` · `GitHub Actions` · `Microsoft Entra ID (Azure AD) App Registration` |
-| **Enterprise & Integration** | `SuiteCRM` · `SimpleCRM (Custom Modules, Logic Hooks, V8 APIs, RBAC)` · `MuleSoft (Mule 4, Anypoint Studio, DataWeave 2.0, RAML, APIkit)` |
-| **AI & Productivity** | `Claude` · `Gemini` · `ChatGPT` · `Custom Knowledge Base / Website Data Grounding` · `Prompt Engineering` |
-| **Tools & Practices** | `Git` · `GitHub` · `Jira` · `Postman` · `SQL Query Optimization` · `Code Review` · `Agile` |
+| **Languages** | `PHP 8+ (OOP, SPL)` · `JavaScript (ES6+)` · `TypeScript` · `Python` · `SQL` · `HTML5` · `CSS3` |
+| **Frontend** | `React.js` · `Redux` · `React Query` · `Zustand` · `Material UI` |
+| **Backend & APIs** | `PHP MVC` · `Composer (PSR-4)` · `PDO/MySQLi` · `Node.js` · `Express.js` · `FastAPI` · `Microservices` · `REST APIs` · `Webhooks` · `OAuth 2.0` · `JWT` · `Microsoft Graph API` |
+| **Databases & Caching** | `MySQL` · `SQL Server` · `Oracle` · `Redis` |
+| **Cloud & DevOps** | `AWS` · `Docker` · `GitHub Actions` · `Nginx` · `Azure AD` · `Git` · `GitHub` |
+| **AI & Engineering** | `RAG` · `Multi-LLM Integration` · `Claude` · `Gemini` · `ChatGPT` · `Generative AI` · `Prompt Engineering` · `Custom Knowledge Grounding` · `Jira` · `Postman` · `Agile/Scrum` |
 
 ---
 
 ## Professional Experience
 
-### SimpleWorks Solutions Pvt. Ltd. — Nagpur, India
-**Total Tenure:** November 2021 – October 30, 2026 *(5 Years)*
+### Senior Software Engineer · SimpleWorks Solutions Pvt. Ltd. — Nagpur, India
+`Nov 2021 – Oct 2026`
 
-#### Senior Software Engineer · `May 2026 – Oct 2026`
-- Architected and developed full-stack features, reusable product enhancements, and REST APIs using **React.js, Node.js, and PHP** for enterprise and BFSI clients.
-- Led and mentored a **team of 4 developers** through sprint task allocation, technical guidance, debugging, and GitHub PR reviews.
-- Spearheaded **SuiteCRM upgrades** and architectural compatibility across custom modules, logic hooks, and API layers while supporting quarterly roadmap planning.
-- Diagnosed and resolved high-priority production API bottlenecks, database performance issues, and enterprise email/client incidents.
-
-#### Software Developer · `Nov 2021 – Apr 2026`
-- Delivered **20+ enterprise CRM customizations** across BFSI clients, building secure onboarding workflows and compliance-ready data handling using PHP, JavaScript, REST APIs, and relational databases.
-- Engineered modular **React.js frontends** and **Node.js backend services** in a 4-person team to modernize and migrate **50–60% of legacy CRM modules** into a decoupled stack.
-- Built third-party integrations for **Meta WhatsApp**, **Gupshup SMS/WhatsApp**, **Google Calendar**, and **Microsoft 365**, configuring **Microsoft Entra ID (Azure AD)** app registrations and **Microsoft Graph API** permissions for inbound/outbound email routing and bi-directional calendar sync.
-- Developed custom **V8 REST APIs**, automated logic hooks, data deduplication engines, and granular **role-based access controls (RBAC)** aligned with BFSI data security standards.
-- Optimized complex SQL queries and financial/CRM reporting pipelines across **MySQL, Microsoft SQL Server, and Oracle**, improving query execution and production stability.
+- **System Architecture:** Designed modular PHP 8+ backend services using OOP/MVC, reusable React components, and REST APIs for scalable enterprise BFSI applications.
+- **Team Leadership:** Led 4 developers through sprint planning, task allocation, technical mentoring, debugging, and pull-request reviews.
+- **AI Product Engineering (R-YaBot):** Developed Python/FastAPI services for a RAG-based application integrating multiple LLM providers and external AI services.
+- **Enterprise BFSI Delivery:** Delivered 5+ CRM implementations with customer onboarding, secure AWS document integrations, and audit tracking.
+- **Legacy Modernization:** Migrated 50–60% of legacy CRM screens to React.js and modular PHP REST APIs.
+- **API Integrations:** Built PHP webhook handlers and OAuth 2.0 integrations for Meta WhatsApp, Gupshup, Google Calendar, and Microsoft Graph API.
+- **CRM Core & Security:** Led SuiteCRM upgrades; developed custom PHP modules, V8 APIs, logic hooks, RBAC, and automated deduplication, reducing duplicate customer records by approximately 30%.
+- **Database & Production Optimization:** Tuned SQL queries and indexes for approximately 40% faster reports and resolved critical PHP memory bottlenecks.
 
 ---
 
@@ -91,7 +85,7 @@ Over 5 years at **SimpleWorks Solutions Pvt. Ltd.** (`Nov 2021 – Oct 2026`), I
 | :--- | :--- | :--- | :--- |
 | **[ResumeIQ AI](https://github.com/iamnileshchikhle/resumeiq-ai)** | `TypeScript` · `React` · `Node.js` · `Firestore` · `Stripe` · `Gemini AI` | Multi-template print-ready PDF resume builder with live semantic + deterministic ATS scoring, job description matching, and resilient backend failover. | [Source](https://github.com/iamnileshchikhle/resumeiq-ai) |
 | **[MuleSoft API & Oracle Integration](https://github.com/iamnileshchikhle/mule-learning)** | `Mule 4` · `Anypoint Studio` · `DataWeave 2.0` · `RAML` · `Oracle DB` | RESTful HTTP listener flows with DataWeave 2.0 transformations and parameterized Oracle `SELECT`, `INSERT`, and `UPDATE` operations validated via Postman/cURL. | [Source](https://github.com/iamnileshchikhle/mule-learning) |
-| **Enterprise BFSI CRM Modernization** | `React.js` · `Node.js` · `PHP MVC` · `SuiteCRM` · `Graph API` · `SQL` | 20+ BFSI client implementations, 50–60% legacy module migration, Meta WhatsApp, Gupshup, Google Calendar, Microsoft 365 sync, V8 REST APIs, and RBAC. | Enterprise |
+| **Enterprise BFSI CRM Modernization** | `React.js` · `Node.js` · `PHP MVC` · `SuiteCRM` · `Graph API` · `SQL` | 5+ BFSI CRM implementations, 50–60% legacy UI migration, Meta WhatsApp, Gupshup, Google Calendar, Microsoft 365 sync, V8 REST APIs, and RBAC. | Enterprise |
 | **[Greenroom](https://github.com/iamnileshchikhle/green-room)** | `JavaScript` · `Node.js` · `Express` · `MongoDB` · `Expo` | Resume-driven spoken interview rehearsal platform with server-authoritative versioned API (`/api/v1`) and fixed-rubric scoring across iOS, Android, and Web. | [Source](https://github.com/iamnileshchikhle/green-room) |
 | **[Git Profile Explorer](https://github.com/iamnileshchikhle/git-profile-explorer)** | `React 18` · `JavaScript` · `Axios` · `GitHub REST API` | Shareable developer ID-badge lookup (`?u=<handle>`) built with a decoupled provider-adapter registry, linked social accounts, and live hourly API rate-limit readout. | [Source](https://github.com/iamnileshchikhle/git-profile-explorer) |
 | **Communication Integration Framework (CIF)** | `Node.js` · `JavaScript` · `REST APIs` · `WhatsApp Cloud API` | *Build Once. Connect Everywhere.* Reusable Node.js provider abstraction framework standardizing external messaging channel integrations. | In Progress |
