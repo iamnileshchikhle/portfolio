@@ -12,6 +12,12 @@ import {
   Loader2,
   X,
 } from 'lucide-react';
+import {
+  apiUrl,
+  githubApiHeaders,
+  githubApiUrl,
+  usesPublicGitHubApi,
+} from '../utils/api';
 import { MarkdownViewer } from './MarkdownViewer';
 
 export interface LightboxProject {
@@ -56,6 +62,74 @@ interface ContentsResponse {
   content?: string;
   items?: DirItem[];
 }
+
+interface GitHubContentEntry extends DirItem {
+  html_url?: string;
+  encoding?: string;
+  content?: string;
+}
+
+interface GitHubCommitEntry {
+  sha?: string;
+  html_url?: string;
+  commit?: {
+    message?: string;
+    author?: {
+      date?: string;
+      name?: string | null;
+    } | null;
+  };
+}
+
+const decodeBase64Content = (content: string): string => {
+  const binary = atob(content.replace(/\s/g, ''));
+  const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+};
+
+const fetchPublicRepoDetails = async (
+  owner: string,
+  repo: string
+): Promise<RepoDetailsResponse> => {
+  const base = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+  const [readmeRes, languagesRes, commitsRes] = await Promise.all([
+    fetch(githubApiUrl(`${base}/readme`), { headers: githubApiHeaders }),
+    fetch(githubApiUrl(`${base}/languages`), { headers: githubApiHeaders }),
+    fetch(githubApiUrl(`${base}/commits?per_page=6`), { headers: githubApiHeaders }),
+  ]);
+  const responses = [readmeRes, languagesRes, commitsRes];
+  if (!responses.some((response) => response.ok)) {
+    const failedResponse = responses.find((response) => !response.ok);
+    throw new Error(
+      `Could not load repository metadata (GitHub API ${failedResponse?.status ?? 'error'}).`
+    );
+  }
+
+  const readmeData = readmeRes.ok
+    ? ((await readmeRes.json()) as { content?: string; encoding?: string })
+    : null;
+  const languages = languagesRes.ok
+    ? ((await languagesRes.json()) as Record<string, number>)
+    : {};
+  const commits = commitsRes.ok
+    ? ((await commitsRes.json()) as GitHubCommitEntry[])
+    : [];
+
+  return {
+    readme:
+      readmeData?.encoding === 'base64' && readmeData.content
+        ? decodeBase64Content(readmeData.content)
+        : readmeData?.content || '',
+    languages,
+    commits: commits.map((entry) => ({
+      sha: (entry.sha || '').slice(0, 7),
+      message: (entry.commit?.message || '').split('\n')[0],
+      date: entry.commit?.author?.date || '',
+      author: entry.commit?.author?.name || '',
+      html_url: entry.html_url || '',
+    })),
+  };
+};
 
 interface ProjectLightboxProps {
   project: LightboxProject | null;
@@ -124,25 +198,35 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
     setDetailsLoading(true);
     setDetailsError(null);
 
-    fetch(`/api/github/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/details`, {
-      headers: buildHeaders(),
-    })
-      .then(async (res) => {
-        const json = await res.json();
-        if (!res.ok) throw new Error(json.error || 'Could not load repository metadata.');
-        return json as RepoDetailsResponse;
-      })
-      .then((data) => {
+    const loadDetails = async () => {
+      try {
+        let data: RepoDetailsResponse;
+        if (usesPublicGitHubApi) {
+          data = await fetchPublicRepoDetails(owner, repo);
+        } else {
+          const res = await fetch(
+            apiUrl(
+              `/api/github/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/details`
+            ),
+            { headers: buildHeaders() }
+          );
+          const json = await res.json();
+          if (!res.ok) {
+            throw new Error(json.error || json.message || 'Could not load repository metadata.');
+          }
+          data = json as RepoDetailsResponse;
+        }
         if (!cancelled) setDetails(data);
-      })
-      .catch((err: unknown) => {
+      } catch (err) {
         if (!cancelled) {
           setDetailsError(err instanceof Error ? err.message : 'Unable to reach GitHub.');
         }
-      })
-      .finally(() => {
+      } finally {
         if (!cancelled) setDetailsLoading(false);
-      });
+      }
+    };
+
+    void loadDetails();
 
     return () => {
       cancelled = true;
@@ -157,13 +241,52 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
     setCodeLoading(true);
     setCodeError(null);
     try {
-      const res = await fetch(
-        `/api/github/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents?path=${encodeURIComponent(targetPath)}`,
-        { headers: buildHeaders() }
-      );
-      const data = (await res.json()) as ContentsResponse & { error?: string };
+      const encodedPath = targetPath
+        .split('/')
+        .filter(Boolean)
+        .map(encodeURIComponent)
+        .join('/');
+      const repositoryPath = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents`;
+      const url = usesPublicGitHubApi
+        ? githubApiUrl(`${repositoryPath}${encodedPath ? `/${encodedPath}` : ''}`)
+        : apiUrl(
+            `/api/github/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents?path=${encodeURIComponent(targetPath)}`
+          );
+      const res = await fetch(url, {
+        headers: usesPublicGitHubApi ? githubApiHeaders : buildHeaders(),
+      });
+      const payload: unknown = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || 'Unable to read repository path.');
+        const errorData = payload as { error?: string; message?: string };
+        throw new Error(errorData.error || errorData.message || 'Unable to read repository path.');
+      }
+
+      let data: ContentsResponse;
+      if (usesPublicGitHubApi) {
+        if (Array.isArray(payload)) {
+          const items = (payload as GitHubContentEntry[])
+            .map(({ name, path, type, size }) => ({ name, path, type, size }))
+            .sort((a, b) => {
+              if (a.type !== b.type) return a.type === 'dir' ? -1 : 1;
+              return a.name.localeCompare(b.name);
+            });
+          data = { kind: 'dir', path: targetPath, items };
+        } else {
+          const file = payload as GitHubContentEntry;
+          data = {
+            kind: 'file',
+            name: file.name,
+            path: file.path,
+            size: file.size,
+            html_url: file.html_url,
+            content:
+              file.encoding === 'base64' && file.content
+                ? decodeBase64Content(file.content)
+                : file.content || '',
+          };
+        }
+      } else {
+        data = payload as ContentsResponse;
       }
 
       if (data.kind === 'dir') {

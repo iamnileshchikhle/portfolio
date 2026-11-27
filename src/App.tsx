@@ -31,6 +31,12 @@ import {
 import { ProjectLightbox, type LightboxProject } from './components/ProjectLightbox';
 import { ResumeModal } from './components/ResumeModal';
 import { DeployModal } from './components/DeployModal';
+import {
+  apiUrl,
+  githubApiHeaders,
+  githubApiUrl,
+  usesPublicGitHubApi,
+} from './utils/api';
 
 interface OAuthStatus {
   configured: boolean;
@@ -101,7 +107,7 @@ export default function App() {
       const headers: Record<string, string> = {};
       if (sid) headers['x-github-session'] = sid;
       try {
-        const res = await fetch('/api/auth/github/status', { headers });
+        const res = await fetch(apiUrl('/api/auth/github/status'), { headers });
         if (res.ok) {
           const data = (await res.json()) as OAuthStatus;
           setOauthStatus(data);
@@ -122,19 +128,15 @@ export default function App() {
       if (sid) headers['x-github-session'] = sid;
 
       try {
-        const isStaticPagesBuild = import.meta.env.BASE_URL !== '/';
-        const res = isStaticPagesBuild
+        const res = usesPublicGitHubApi
           ? await fetch(
-              `https://api.github.com/users/${encodeURIComponent(PROFILE.githubUsername)}/repos?sort=updated&per_page=50`,
-              {
-                headers: {
-                  Accept: 'application/vnd.github+json',
-                  'X-GitHub-Api-Version': '2022-11-28',
-                },
-              }
+              githubApiUrl(
+                `/users/${encodeURIComponent(PROFILE.githubUsername)}/repos?sort=updated&per_page=50`
+              ),
+              { headers: githubApiHeaders }
             )
           : await fetch(
-              `/api/github/profile/${encodeURIComponent(PROFILE.githubUsername)}`,
+              apiUrl(`/api/github/profile/${encodeURIComponent(PROFILE.githubUsername)}`),
               { headers }
             );
         const data = await res.json();
@@ -143,7 +145,7 @@ export default function App() {
             data.error || data.message || 'Unable to sync GitHub repositories.'
           );
         }
-        const repos = isStaticPagesBuild ? data : data.repos;
+        const repos = usesPublicGitHubApi ? data : data.repos;
         setLiveRepos(Array.isArray(repos) ? repos : []);
       } catch (err) {
         setReposError(err instanceof Error ? err.message : 'GitHub sync unavailable.');
@@ -155,7 +157,7 @@ export default function App() {
   );
 
   useEffect(() => {
-    void fetchOAuthStatus();
+    if (!usesPublicGitHubApi) void fetchOAuthStatus();
     void fetchLiveRepos();
   }, [fetchOAuthStatus, fetchLiveRepos]);
 
@@ -190,7 +192,7 @@ export default function App() {
   const handleConnectOAuth = async () => {
     setOauthError(null);
     try {
-      const res = await fetch('/api/auth/github/url');
+      const res = await fetch(apiUrl('/api/auth/github/url'));
       const data = await res.json();
       if (!res.ok || !data.url) {
         setOauthError(data.error || 'GitHub OAuth is not configured on the server yet.');
@@ -208,7 +210,9 @@ export default function App() {
   const handleDisconnectOAuth = async () => {
     const headers: Record<string, string> = {};
     if (sessionId) headers['x-github-session'] = sessionId;
-    await fetch('/api/auth/github/logout', { method: 'POST', headers });
+    if (!usesPublicGitHubApi) {
+      await fetch(apiUrl('/api/auth/github/logout'), { method: 'POST', headers });
+    }
     setSessionId(null);
     try {
       window.sessionStorage.removeItem('gh_portfolio_sid');
@@ -281,7 +285,7 @@ export default function App() {
     setContactSubmitting(true);
     setContactFeedback(null);
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch(apiUrl('/api/contact'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(contactForm),

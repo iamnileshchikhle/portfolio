@@ -14,6 +14,7 @@ import {
   GITHUB_PAGES_WORKFLOW,
   generateStandalonePortfolioHtml,
 } from '../utils/exportPortfolio';
+import { apiUrl } from '../utils/api';
 
 interface OAuthStatus {
   configured: boolean;
@@ -82,7 +83,7 @@ export const DeployModal: React.FC<DeployModalProps> = ({
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
       if (sessionId) headers['x-github-session'] = sessionId;
 
-      const res = await fetch('/api/github/deploy', {
+      const res = await fetch(apiUrl('/api/github/deploy'), {
         method: 'POST',
         headers,
         body: JSON.stringify({
