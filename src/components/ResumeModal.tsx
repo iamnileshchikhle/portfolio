@@ -3,10 +3,24 @@ import { Printer, X } from 'lucide-react';
 import {
   CREDENTIALS,
   EXPERIENCES,
-  FEATURED_PROJECTS,
   PROFILE,
   SKILL_GROUPS,
 } from '../data/portfolioData';
+
+const RESUME_PROJECTS = [
+  {
+    title: 'Resume IQ AI – ATS & Resume Optimization Web App',
+    stack: 'React.js, Node.js, Express.js',
+    description:
+      'Developed full-stack resume creation and optimization workflows with ATS keyword coverage analysis, AI-assisted coaching, JSON import/export, and PDF generation.',
+  },
+  {
+    title: 'GitHub Profile Lookup & Shareable ID-Badge App',
+    stack: 'React.js, REST APIs',
+    description:
+      'Built GitHub profile lookup and shareable badges using modular provider adapters, URL-based sharing, localStorage persistence, and API rate-limit monitoring via response headers.',
+  },
+];
 
 interface ResumeModalProps {
   open: boolean;
@@ -75,26 +89,24 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
                 {PROFILE.role}
               </p>
               <p className="mt-1.5 text-xs print:text-[10.5px] text-[#52525B] flex flex-wrap gap-x-2 gap-y-0.5">
-                <span>Nagpur, Maharashtra</span>
+                <span>{PROFILE.location}</span>
                 <span aria-hidden="true">·</span>
                 <span>{PROFILE.phone}</span>
-                <span aria-hidden="true">·</span>
-                <span className="font-medium text-[#111111]">Immediate Joiner</span>
               </p>
               <p className="mt-0.5 text-xs print:text-[10.5px] text-[#52525B] flex flex-wrap gap-x-2 gap-y-0.5">
                 <span>{PROFILE.email}</span>
                 <span aria-hidden="true">·</span>
-                <span>{PROFILE.secondaryEmail}</span>
-                <span aria-hidden="true">·</span>
                 <span>linkedin.com/in/nileshchikhle</span>
                 <span aria-hidden="true">·</span>
                 <span>github.com/iamnileshchikhle</span>
+                <span aria-hidden="true">·</span>
+                <span>iamnileshchikhle.github.io/portfolio/</span>
               </p>
             </header>
 
             <section className="space-y-1.5 print:space-y-1">
               <h2 className="text-xs print:text-[11px] font-semibold tracking-wider text-[#52525B] border-b border-[#E4E4E7] pb-1">
-                Summary
+                Professional Summary
               </h2>
               <p className="text-xs print:text-[10.5px] leading-relaxed print:leading-snug text-[#27272A]">
                 {PROFILE.bio}
@@ -142,14 +154,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
               <h2 className="text-xs print:text-[11px] font-semibold tracking-wider text-[#52525B] border-b border-[#E4E4E7] pb-1">
                 Key Projects
               </h2>
-              {FEATURED_PROJECTS.filter((p) => p.id !== 'crm-modernization').slice(0, 3).map((proj) => (
-                <div key={proj.id} className="space-y-0.5">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="text-sm print:text-xs font-semibold text-[#111111]">{proj.title}</h3>
-                    <span className="text-xs print:text-[10px] font-mono text-[#52525B]">
-                      {proj.stack.slice(0, 4).join(' · ')}
-                    </span>
-                  </div>
+              {RESUME_PROJECTS.map((proj) => (
+                <div key={proj.title} className="space-y-0.5">
+                  <h3 className="text-sm print:text-xs font-semibold text-[#111111]">{proj.title}</h3>
+                  <p className="text-xs print:text-[10px] font-mono text-[#52525B]">{proj.stack}</p>
                   <p className="text-xs print:text-[10.5px] leading-snug text-[#3F3F46]">
                     {proj.description}
                   </p>
@@ -164,7 +172,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
               <ul className="list-disc pl-4 space-y-1 print:space-y-0.5 text-xs print:text-[10.5px] text-[#3F3F46]">
                 {CREDENTIALS.map((cred) => (
                   <li key={cred.id}>
-                    <strong className="font-semibold text-[#111111]">{cred.title}</strong> — {cred.issuer} ({cred.period})
+                    <strong className="font-semibold text-[#111111]">{cred.title}</strong> — {cred.issuer}
+                    {cred.period && ` (${cred.period})`}
                   </li>
                 ))}
               </ul>

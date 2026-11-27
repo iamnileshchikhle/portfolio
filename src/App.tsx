@@ -839,8 +839,12 @@ export default function App() {
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] tabular-nums">
                     <span>{cred.kind}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="text-[#2563EB] dark:text-[#60A5FA] font-medium">{cred.period}</span>
+                    {cred.period && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-[#2563EB] dark:text-[#60A5FA] font-medium">{cred.period}</span>
+                      </>
+                    )}
                   </div>
                   <h3 className="font-display text-lg font-semibold text-[#111111] dark:text-white leading-snug">
                     {cred.title}

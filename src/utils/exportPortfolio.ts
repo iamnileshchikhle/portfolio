@@ -57,7 +57,7 @@ export function generateStandalonePortfolioHtml(): string {
     (cred) => `
       <div class="edu-row">
         <div>
-          <div class="meta">${esc(cred.kind)} · ${esc(cred.period)}</div>
+          <div class="meta">${esc(cred.kind)}${cred.period ? ` · ${esc(cred.period)}` : ''}</div>
           <h3>${esc(cred.title)}</h3>
           <div class="muted">${esc(cred.issuer)} — ${esc(cred.details)}</div>
         </div>

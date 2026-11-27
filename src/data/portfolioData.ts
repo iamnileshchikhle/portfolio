@@ -297,7 +297,7 @@ export const CREDENTIALS: CredentialItem[] = [
     kind: 'Certification',
     title: 'Be a Generative AI Leader',
     issuer: 'Google Cloud Certification',
-    period: 'Completed Oct 2026',
+    period: 'Oct 2026',
     highlight: 'Verified Credential',
     details:
       'Validated fluency in enterprise generative AI strategy, LLM grounding, responsible AI governance, and designing production AI-assisted workflows.',
@@ -306,8 +306,8 @@ export const CREDENTIALS: CredentialItem[] = [
     id: 'shining-star',
     kind: 'Recognition',
     title: 'Shining Star Award',
-    issuer: 'SimpleWorks Solutions Pvt. Ltd.',
-    period: 'Enterprise Delivery',
+    issuer: 'SimpleWorks Solution',
+    period: '',
     highlight: 'Performance Award',
     details:
       'Recognized for high-impact enterprise BFSI CRM deliveries, legacy-to-modern architectural leadership, and dependable production incident resolution.',
