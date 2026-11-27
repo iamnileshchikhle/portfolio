@@ -45,7 +45,7 @@ export const DeployModal: React.FC<DeployModalProps> = ({
   oauthError,
   onClose,
 }) => {
-  const [targetRepo, setTargetRepo] = useState('myportfolio');
+  const [targetRepo, setTargetRepo] = useState('portfolio');
   const [deploying, setDeploying] = useState(false);
   const [deployResult, setDeployResult] = useState<{ repoUrl: string; pagesUrl: string } | null>(null);
   const [deployError, setDeployError] = useState<string | null>(null);
@@ -86,7 +86,7 @@ export const DeployModal: React.FC<DeployModalProps> = ({
         method: 'POST',
         headers,
         body: JSON.stringify({
-          repoName: targetRepo.trim() || 'myportfolio',
+          repoName: targetRepo.trim() || 'portfolio',
           htmlContent: generateStandalonePortfolioHtml(),
           commitMessage: 'Deploy optimized portfolio with verified projects and experience',
         }),
@@ -188,7 +188,7 @@ export const DeployModal: React.FC<DeployModalProps> = ({
                     type="text"
                     value={targetRepo}
                     onChange={(e) => setTargetRepo(e.target.value)}
-                    placeholder="myportfolio"
+                    placeholder="portfolio"
                     aria-label="Target GitHub repository name"
                     className="flex-1 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#0D0F13] px-3.5 py-2 text-sm font-mono text-[#111111] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                   />
@@ -237,7 +237,7 @@ export const DeployModal: React.FC<DeployModalProps> = ({
             ) : (
               <div className="space-y-3">
                 <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
-                  Public repositories for <span className="font-mono text-[#111111] dark:text-white">nileshchikhle1102</span> are already synced live. Connect GitHub OAuth to unlock private repositories, 5,000 req/hr API quota, and direct commits to <span className="font-mono">myportfolio</span>.
+                  Public repositories for <span className="font-mono text-[#111111] dark:text-white">iamnileshchikhle</span> are already synced live. Connect GitHub OAuth to unlock private repositories, 5,000 req/hr API quota, and direct commits to <span className="font-mono">portfolio</span>.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3">
@@ -294,7 +294,7 @@ export const DeployModal: React.FC<DeployModalProps> = ({
             </h4>
             <p className="text-sm text-[#52525B] dark:text-[#A1A1AA]">
               Download a zero-dependency static build or the GitHub Actions Pages workflow to deploy to{' '}
-              <span className="font-mono text-xs">nileshchikhle1102.github.io/myportfolio</span> immediately.
+              <span className="font-mono text-xs">iamnileshchikhle.github.io/portfolio</span> immediately.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <button

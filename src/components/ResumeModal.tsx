@@ -88,7 +88,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
                 <span aria-hidden="true">·</span>
                 <span>linkedin.com/in/nileshchikhle</span>
                 <span aria-hidden="true">·</span>
-                <span>github.com/nileshchikhle1102</span>
+                <span>github.com/iamnileshchikhle</span>
               </p>
             </header>
 

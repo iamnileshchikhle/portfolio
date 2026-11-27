@@ -417,7 +417,7 @@ export default function App() {
                     className="inline-flex items-center gap-1.5 hover:text-[#111111] dark:hover:text-white transition-colors whitespace-nowrap"
                   >
                     <Github className="h-4 w-4" />
-                    <span>github.com/nileshchikhle1102</span>
+                    <span>github.com/iamnileshchikhle</span>
                   </a>
                   <a
                     href={PROFILE.linkedinUrl}

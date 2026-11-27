@@ -1,3 +1,10 @@
+import portraitImage from '../assets/images/nilesh_profile.png';
+import studioImage from '../assets/images/hero_studio_desk_1795158927015.jpg';
+import resumeIqCoverImage from '../assets/images/cover_interface_craft_1795158945160.jpg';
+import muleSoftCoverImage from '../assets/images/cover_distributed_network_1795158927120.jpg';
+import systemsArchitectureCoverImage from '../assets/images/cover_systems_architecture_1795158926386.jpg';
+import profileViewerCoverImage from '../assets/images/project_profile_viewer.png';
+
 export interface PortfolioMetric {
   value: string;
   label: string;
@@ -66,7 +73,7 @@ export interface GitHubRepoSummary {
 
 export const PROFILE = {
   name: 'Nilesh Chikhle',
-  githubUsername: 'nileshchikhle1102',
+  githubUsername: 'iamnileshchikhle',
   role: 'Senior Software Engineer · Full Stack Development & API Architecture',
   availability: 'Immediate Joiner · Open to New Opportunities',
   headline: 'Architecting scalable full-stack web apps, REST APIs & enterprise CRM platforms.',
@@ -77,11 +84,11 @@ export const PROFILE = {
   email: 'nilesh.chikhle.career@gmail.com',
   secondaryEmail: 'chikhlenilesh@gmail.com',
   phone: '+91 8208654908',
-  githubUrl: 'https://github.com/nileshchikhle1102',
+  githubUrl: 'https://github.com/iamnileshchikhle',
   linkedinUrl: 'https://www.linkedin.com/in/nileshchikhle/',
-  portfolioUrl: 'https://nileshchikhle1102.github.io/myportfolio/',
-  portraitImage: '/src/assets/images/nilesh_profile.png',
-  studioImage: '/src/assets/images/hero_studio_desk_1795158927015.jpg',
+  portfolioUrl: 'https://iamnileshchikhle.github.io/portfolio/',
+  portraitImage,
+  studioImage,
 };
 
 export const PROOF_METRICS: PortfolioMetric[] = [
@@ -123,9 +130,9 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       'Real-time Firestore persistence with hardened security rules, 72-hour server-verified trial, and Stripe Checkout.',
     ],
     stack: ['TypeScript', 'React', 'Node.js', 'Express', 'Firestore', 'Stripe', 'Gemini AI'],
-    coverImage: '/src/assets/images/cover_interface_craft_1795158945160.jpg',
-    githubRepo: 'nileshchikhle1102/resumeiq-ai',
-    githubUrl: 'https://github.com/nileshchikhle1102/resumeiq-ai',
+    coverImage: resumeIqCoverImage,
+    githubRepo: 'iamnileshchikhle/resumeiq-ai',
+    githubUrl: 'https://github.com/iamnileshchikhle/resumeiq-ai',
   },
   {
     id: 'mulesoft-oracle-integration',
@@ -141,9 +148,9 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       'Validated end-to-end API behavior, error handling, and SQL execution using Postman and cURL test suites.',
     ],
     stack: ['MuleSoft (Mule 4)', 'Anypoint Studio', 'DataWeave 2.0', 'RAML', 'Oracle DB', 'Postman'],
-    coverImage: '/src/assets/images/cover_distributed_network_1795158927120.jpg',
-    githubRepo: 'nileshchikhle1102/mule-learning',
-    githubUrl: 'https://github.com/nileshchikhle1102/mule-learning',
+    coverImage: muleSoftCoverImage,
+    githubRepo: 'iamnileshchikhle/mule-learning',
+    githubUrl: 'https://github.com/iamnileshchikhle/mule-learning',
   },
   {
     id: 'crm-modernization',
@@ -159,7 +166,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       'Optimized complex SQL queries and financial/CRM reporting pipelines across MySQL, Microsoft SQL Server, and Oracle.',
     ],
     stack: ['React.js', 'Node.js', 'PHP MVC', 'SuiteCRM', 'Microsoft Graph API', 'MySQL', 'SQL Server', 'Oracle'],
-    coverImage: '/src/assets/images/hero_studio_desk_1795158927015.jpg',
+    coverImage: studioImage,
   },
   {
     id: 'green-room',
@@ -175,13 +182,13 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       'Cross-platform Expo client focused cleanly on audio capture, live meters, and low-latency transcript display.',
     ],
     stack: ['JavaScript', 'Node.js', 'Express', 'MongoDB', 'Expo', 'React Native'],
-    coverImage: '/src/assets/images/cover_systems_architecture_1795158926386.jpg',
-    githubRepo: 'nileshchikhle1102/green-room',
-    githubUrl: 'https://github.com/nileshchikhle1102/green-room',
+    coverImage: systemsArchitectureCoverImage,
+    githubRepo: 'iamnileshchikhle/green-room',
+    githubUrl: 'https://github.com/iamnileshchikhle/green-room',
   },
   {
-    id: 'profile-viewer',
-    title: 'GitHub Profile Viewer',
+    id: 'git-profile-explorer',
+    title: 'Git Profile Explorer',
     tagline: 'Shareable developer ID-badge lookup with provider adapter architecture',
     category: 'Frontend',
     year: '2026',
@@ -193,10 +200,9 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       'Shareable deep-link query params with localStorage recent lookup persistence and responsive light/dark themes.',
     ],
     stack: ['React 18', 'JavaScript', 'Axios', 'GitHub REST API', 'CSS'],
-    coverImage: '/src/assets/images/project_profile_viewer.png',
-    githubRepo: 'nileshchikhle1102/profile-viewer',
-    githubUrl: 'https://github.com/nileshchikhle1102/profile-viewer',
-    liveUrl: 'https://nileshchikhle1102.github.io/profile-viewer/',
+    coverImage: profileViewerCoverImage,
+    githubRepo: 'iamnileshchikhle/git-profile-explorer',
+    githubUrl: 'https://github.com/iamnileshchikhle/git-profile-explorer',
   },
 ];
 

@@ -10,7 +10,7 @@
 
 <br/>
 
-<a href="https://nileshchikhle1102.github.io/myportfolio/">
+<a href="https://iamnileshchikhle.github.io/portfolio/">
   <img src="https://img.shields.io/badge/Portfolio-Visit_Live-111827?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"/>
 </a>
 <a href="https://www.linkedin.com/in/nileshchikhle/">
@@ -24,7 +24,7 @@
 
 <img src="https://img.shields.io/badge/Status-Immediate_Joiner-2563EB?style=flat-square" alt="Immediate Joiner"/>
 <img src="https://img.shields.io/badge/Location-Nagpur%2C_Maharashtra%2C_India-18181B?style=flat-square" alt="Location"/>
-<img src="https://komarev.com/ghpvc/?username=nileshchikhle1102&label=Profile%20Views&color=0e75b6&style=flat-square" alt="Profile Views"/>
+<img src="https://komarev.com/ghpvc/?username=iamnileshchikhle&label=Profile%20Views&color=0e75b6&style=flat-square" alt="Profile Views"/>
 
 </div>
 
@@ -89,11 +89,11 @@ Over 5 years at **SimpleWorks Solutions Pvt. Ltd.** (`Nov 2021 – Oct 2026`), I
 
 | Project | Stack | Highlights | Links |
 | :--- | :--- | :--- | :--- |
-| **[ResumeIQ AI](https://github.com/nileshchikhle1102/resumeiq-ai)** | `TypeScript` · `React` · `Node.js` · `Firestore` · `Stripe` · `Gemini AI` | Multi-template print-ready PDF resume builder with live semantic + deterministic ATS scoring, job description matching, and resilient backend failover. | [Source](https://github.com/nileshchikhle1102/resumeiq-ai) |
-| **[MuleSoft API & Oracle Integration](https://github.com/nileshchikhle1102/mule-learning)** | `Mule 4` · `Anypoint Studio` · `DataWeave 2.0` · `RAML` · `Oracle DB` | RESTful HTTP listener flows with DataWeave 2.0 transformations and parameterized Oracle `SELECT`, `INSERT`, and `UPDATE` operations validated via Postman/cURL. | [Source](https://github.com/nileshchikhle1102/mule-learning) |
+| **[ResumeIQ AI](https://github.com/iamnileshchikhle/resumeiq-ai)** | `TypeScript` · `React` · `Node.js` · `Firestore` · `Stripe` · `Gemini AI` | Multi-template print-ready PDF resume builder with live semantic + deterministic ATS scoring, job description matching, and resilient backend failover. | [Source](https://github.com/iamnileshchikhle/resumeiq-ai) |
+| **[MuleSoft API & Oracle Integration](https://github.com/iamnileshchikhle/mule-learning)** | `Mule 4` · `Anypoint Studio` · `DataWeave 2.0` · `RAML` · `Oracle DB` | RESTful HTTP listener flows with DataWeave 2.0 transformations and parameterized Oracle `SELECT`, `INSERT`, and `UPDATE` operations validated via Postman/cURL. | [Source](https://github.com/iamnileshchikhle/mule-learning) |
 | **Enterprise BFSI CRM Modernization** | `React.js` · `Node.js` · `PHP MVC` · `SuiteCRM` · `Graph API` · `SQL` | 20+ BFSI client implementations, 50–60% legacy module migration, Meta WhatsApp, Gupshup, Google Calendar, Microsoft 365 sync, V8 REST APIs, and RBAC. | Enterprise |
-| **[Greenroom](https://github.com/nileshchikhle1102/green-room)** | `JavaScript` · `Node.js` · `Express` · `MongoDB` · `Expo` | Resume-driven spoken interview rehearsal platform with server-authoritative versioned API (`/api/v1`) and fixed-rubric scoring across iOS, Android, and Web. | [Source](https://github.com/nileshchikhle1102/green-room) |
-| **[GitHub Profile Viewer](https://github.com/nileshchikhle1102/profile-viewer)** | `React 18` · `JavaScript` · `Axios` · `GitHub REST API` | Shareable developer ID-badge lookup (`?u=<handle>`) built with a decoupled provider-adapter registry, linked social accounts, and live hourly API rate-limit readout. | [Source](https://github.com/nileshchikhle1102/profile-viewer) · [Live](https://nileshchikhle1102.github.io/profile-viewer/) |
+| **[Greenroom](https://github.com/iamnileshchikhle/green-room)** | `JavaScript` · `Node.js` · `Express` · `MongoDB` · `Expo` | Resume-driven spoken interview rehearsal platform with server-authoritative versioned API (`/api/v1`) and fixed-rubric scoring across iOS, Android, and Web. | [Source](https://github.com/iamnileshchikhle/green-room) |
+| **[Git Profile Explorer](https://github.com/iamnileshchikhle/git-profile-explorer)** | `React 18` · `JavaScript` · `Axios` · `GitHub REST API` | Shareable developer ID-badge lookup (`?u=<handle>`) built with a decoupled provider-adapter registry, linked social accounts, and live hourly API rate-limit readout. | [Source](https://github.com/iamnileshchikhle/git-profile-explorer) |
 | **Communication Integration Framework (CIF)** | `Node.js` · `JavaScript` · `REST APIs` · `WhatsApp Cloud API` | *Build Once. Connect Everywhere.* Reusable Node.js provider abstraction framework standardizing external messaging channel integrations. | In Progress |
 
 ---
@@ -132,16 +132,16 @@ Over 5 years at **SimpleWorks Solutions Pvt. Ltd.** (`Nov 2021 – Oct 2026`), I
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=nileshchikhle1102&show_icons=true&hide_border=true&rank_icon=github" alt="Nilesh's GitHub Stats"/>
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=nileshchikhle1102&layout=compact&hide_border=true" alt="Top Languages"/>
+<img height="165" src="https://github-readme-stats.vercel.app/api?username=iamnileshchikhle&show_icons=true&hide_border=true&rank_icon=github" alt="Nilesh's GitHub Stats"/>
+<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=iamnileshchikhle&layout=compact&hide_border=true" alt="Top Languages"/>
 
 <br/>
 
-<img src="https://streak-stats.demolab.com?user=nileshchikhle1102&hide_border=true" alt="GitHub Streak"/>
+<img src="https://streak-stats.demolab.com?user=iamnileshchikhle&hide_border=true" alt="GitHub Streak"/>
 
 <br/>
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=nileshchikhle1102&hide_border=true" alt="GitHub Contribution Activity Graph"/>
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=iamnileshchikhle&hide_border=true" alt="GitHub Contribution Activity Graph"/>
 
 </div>
 
@@ -170,7 +170,7 @@ Currently open to **Senior Full-Stack Engineer**, **API Architecture**, **Enterp
 - **Personal Email:** [chikhlenilesh@gmail.com](mailto:chikhlenilesh@gmail.com)
 - **Phone:** `+91 8208654908`
 - **LinkedIn:** [linkedin.com/in/nileshchikhle](https://www.linkedin.com/in/nileshchikhle/)
-- **Portfolio:** [nileshchikhle1102.github.io/myportfolio](https://nileshchikhle1102.github.io/myportfolio/)
+- **Portfolio:** [iamnileshchikhle.github.io/portfolio](https://iamnileshchikhle.github.io/portfolio/)
 
 <div align="center">
 

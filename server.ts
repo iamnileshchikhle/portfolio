@@ -496,7 +496,7 @@ async function createServer() {
       return;
     }
 
-    const repoName = String(req.body?.repoName || 'myportfolio').trim();
+    const repoName = String(req.body?.repoName || 'portfolio').trim();
     const htmlContent = String(req.body?.htmlContent || '');
     const commitMessage = String(
       req.body?.commitMessage || 'Optimize portfolio with verified projects and experience'
