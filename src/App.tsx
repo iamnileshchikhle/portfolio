@@ -122,14 +122,29 @@ export default function App() {
       if (sid) headers['x-github-session'] = sid;
 
       try {
-        const res = await fetch(`/api/github/profile/${encodeURIComponent(PROFILE.githubUsername)}`, {
-          headers,
-        });
+        const isStaticPagesBuild = import.meta.env.BASE_URL !== '/';
+        const res = isStaticPagesBuild
+          ? await fetch(
+              `https://api.github.com/users/${encodeURIComponent(PROFILE.githubUsername)}/repos?sort=updated&per_page=50`,
+              {
+                headers: {
+                  Accept: 'application/vnd.github+json',
+                  'X-GitHub-Api-Version': '2022-11-28',
+                },
+              }
+            )
+          : await fetch(
+              `/api/github/profile/${encodeURIComponent(PROFILE.githubUsername)}`,
+              { headers }
+            );
         const data = await res.json();
         if (!res.ok) {
-          throw new Error(data.error || 'Unable to sync GitHub repositories.');
+          throw new Error(
+            data.error || data.message || 'Unable to sync GitHub repositories.'
+          );
         }
-        setLiveRepos(Array.isArray(data.repos) ? data.repos : []);
+        const repos = isStaticPagesBuild ? data : data.repos;
+        setLiveRepos(Array.isArray(repos) ? repos : []);
       } catch (err) {
         setReposError(err instanceof Error ? err.message : 'GitHub sync unavailable.');
       } finally {
