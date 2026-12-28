@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Printer, X } from 'lucide-react';
+import { Download, X } from 'lucide-react';
 import {
   CREDENTIALS,
   EXPERIENCES,
@@ -9,16 +9,28 @@ import {
 
 const RESUME_PROJECTS = [
   {
-    title: 'Resume IQ AI – ATS & Resume Optimization Web App',
-    stack: 'React.js, Node.js, Express.js',
+    title: 'Task & Workflow Management Application',
+    stack: 'PHP 8.2, MySQL, React.js, Docker, JWT',
     description:
-      'Developed full-stack resume creation and optimization workflows with ATS keyword coverage analysis, AI-assisted coaching, JSON import/export, and PDF generation.',
+      'Containerized full-stack app with JWT authentication in HttpOnly, Secure, SameSite cookies, Admin/User role-based access, and activity audit logs.',
   },
   {
-    title: 'GitHub Profile Lookup & Shareable ID-Badge App',
-    stack: 'React.js, REST APIs',
+    title: 'Greenroom: Interview Practice App',
+    stack: 'Node.js, Express.js, MongoDB, Expo',
     description:
-      'Built GitHub profile lookup and shareable badges using modular provider adapters, URL-based sharing, localStorage persistence, and API rate-limit monitoring via response headers.',
+      'Asks spoken interview questions based on an uploaded resume and scores answers against a fixed rubric, through a versioned REST API.',
+  },
+  {
+    title: 'Resume IQ AI: ATS & Resume Builder',
+    stack: 'React.js, TypeScript, Node.js, Express.js, Firebase, Gemini API',
+    description:
+      'Resume builder with ATS scoring, job description matching, and print-ready PDF export.',
+  },
+  {
+    title: 'Git Profile Explorer',
+    stack: 'React.js, JavaScript, Axios, GitHub REST API',
+    description:
+      'Looks up any public GitHub profile and shows it as a shareable ID badge, with API rate-limit status.',
   },
 ];
 
@@ -56,14 +68,14 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
             Curriculum Vitae — {PROFILE.name}
           </h3>
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+            <a
+              href={`${import.meta.env.BASE_URL}Nilesh_Chikhle_Resume.pdf`}
+              download
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors whitespace-nowrap"
             >
-              <Printer className="h-3.5 w-3.5" />
-              <span>Print / Save PDF</span>
-            </button>
+              <Download className="h-3.5 w-3.5" />
+              <span>Download PDF</span>
+            </a>
             <button
               type="button"
               onClick={onClose}

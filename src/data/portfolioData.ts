@@ -4,6 +4,7 @@ import resumeIqCoverImage from '../assets/images/cover_interface_craft_179515894
 import muleSoftCoverImage from '../assets/images/cover_distributed_network_1795158927120.jpg';
 import systemsArchitectureCoverImage from '../assets/images/cover_systems_architecture_1795158926386.jpg';
 import profileViewerCoverImage from '../assets/images/project_profile_viewer.png';
+import taskAppCoverImage from '../assets/images/cover_task_management.svg';
 import { GITHUB_REPOSITORIES, GITHUB_USERNAME } from './githubConfig';
 
 export interface PortfolioMetric {
@@ -75,12 +76,12 @@ export interface GitHubRepoSummary {
 export const PROFILE = {
   name: 'Nilesh Chikhle',
   githubUsername: GITHUB_USERNAME,
-  role: 'Senior Software Engineer · Full-Stack Development',
+  role: 'Senior Software Engineer | Backend-Focused Full Stack Development',
   availability: 'Immediate Joiner · Open to New Opportunities',
   headline: 'Architecting and modernizing enterprise BFSI and CRM platforms.',
-  bio: 'Senior Software Engineer with 5 years of experience, hands-on in PHP 8+ and React.js, building BFSI and CRM platforms with SuiteCRM and Symfony. Engineered a database abstraction layer that brought Oracle and SQL Server support to a MySQL-only product. Led a 4-developer team, delivered 5+ CRM implementations, and cut reporting latency by about 40%.',
+  bio: 'Senior Software Engineer with 5 years of experience, hands-on in PHP 8+ and React.js, building BFSI and CRM platforms with SuiteCRM and Symfony. Engineered a database abstraction layer that added Oracle and SQL Server support to a MySQL-only product. Cut SQL reporting latency by about 40%, built Redis caching and queue workers, and led a team of 4 developers.',
   aboutExtended:
-    'At SimpleWorks Solutions Pvt. Ltd. (Nov 2021 – Oct 2026), I grew from Software Developer to Senior Software Engineer, led a 4-developer team, delivered 5+ CRM implementations, modernized 50–60% of legacy CRM UIs, and reduced reporting latency by approximately 40%. I also developed Python/FastAPI services for R-YaBot, a RAG-based application integrating multiple LLM providers and external AI services.',
+    'At SimpleWorks Solutions Pvt. Ltd. (Nov 2021 – Oct 2026), I grew from Software Developer to Senior Software Engineer, led a 4-developer team, delivered 5 CRM implementations, modernized 50–60% of legacy CRM UIs, and reduced reporting latency by approximately 40%. I also developed Python/FastAPI services for R-YaBot, a RAG-based application integrating multiple LLM providers and external AI services.',
   location: 'Nagpur, Maharashtra, India',
   email: 'nilesh.chikhle.career@gmail.com',
   secondaryEmail: 'chikhlenilesh@gmail.com',
@@ -99,7 +100,7 @@ export const PROOF_METRICS: PortfolioMetric[] = [
     context: 'BFSI & enterprise CRM systems with PHP, React.js & SQL',
   },
   {
-    value: '5+ CRM',
+    value: '5 CRM',
     label: 'BFSI CRM Implementations',
     context: 'Customer onboarding, secure AWS document integrations & audit tracking',
   },
@@ -136,6 +137,22 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     githubUrl: `https://github.com/${GITHUB_REPOSITORIES.resumeIqAi}`,
   },
   {
+    id: 'task-management',
+    title: 'Task & Workflow Management Application',
+    tagline: 'Containerized PHP 8.2 and React.js task manager with role-based access',
+    category: 'Full-Stack',
+    year: 'Personal project',
+    description:
+      'A full-stack task management app with secure cookie-based JWT sign-in, separate Admin and User roles, and activity audit logs.',
+    architectureHighlights: [
+      'JWT authentication stored in HttpOnly, Secure, SameSite cookies.',
+      'Role-based access control for Admin and User accounts.',
+      'Activity audit logs, with the whole app containerized in Docker.',
+    ],
+    stack: ['PHP 8.2', 'MySQL', 'React.js', 'Docker', 'JWT'],
+    coverImage: taskAppCoverImage,
+  },
+  {
     id: 'mulesoft-oracle-integration',
     title: 'MuleSoft API & Oracle Database Integration',
     tagline: 'RESTful Mule 4 flows with DataWeave 2.0 & parameterized Oracle CRUD',
@@ -156,11 +173,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     id: 'crm-modernization',
     title: 'Enterprise BFSI CRM Modernization & Integrations',
-    tagline: '5+ BFSI CRM implementations, 50–60% legacy UI migration & API integrations',
+    tagline: '5 BFSI CRM implementations, 50–60% legacy UI migration & API integrations',
     category: 'Enterprise',
     year: '2021 – 2026',
     description:
-      'Delivered 5+ enterprise BFSI CRM implementations and modernized 50–60% of legacy UIs with modular React.js components and PHP REST APIs.',
+      'Delivered 5 enterprise BFSI CRM implementations and modernized 50–60% of legacy UIs with modular React.js components and PHP REST APIs.',
     architectureHighlights: [
       'Integrated Meta WhatsApp, Gupshup SMS/WhatsApp, Google Calendar, and Microsoft 365 via Microsoft Entra ID (Azure AD) and Microsoft Graph API for inbound/outbound email routing and bi-directional calendar sync.',
       'Developed custom V8 REST APIs, automated logic hooks, data deduplication engines, and granular RBAC aligned with BFSI data security standards.',
@@ -217,16 +234,17 @@ export const EXPERIENCES: ExperienceItem[] = [
     summary:
       'Architected and modernized enterprise BFSI and CRM platforms, led a 4-developer team, and delivered full-stack, API, and RAG-based AI solutions.',
     highlights: [
-      'Engineered a database abstraction layer that added Oracle and SQL Server support to a SuiteCRM-based product that originally ran only on MySQL.',
-      'Designed modular PHP 8+ backend services using OOP/MVC, reusable React components, and REST APIs for enterprise BFSI applications.',
-      'Led 4 developers through sprint planning, task allocation, mentoring, debugging, and pull-request reviews.',
-      'Delivered 5+ CRM implementations with customer onboarding, secure AWS document integrations, and audit tracking.',
-      'Built IMAP email-to-ticket creation with Basic Auth, OAuth, and Microsoft OAuth, and automated ticket creation from WhatsApp messages and Instagram DMs.',
-      'Built PHP webhook handlers and OAuth 2.0 integrations for Meta WhatsApp, Gupshup, Google Calendar, and Microsoft Graph API.',
-      'Led SuiteCRM upgrades; developed custom PHP modules, V8 APIs, logic hooks, RBAC, and automated deduplication, reducing duplicate customer records by approximately 30%.',
-      'Optimized SQL queries and indexes to achieve approximately 40% faster reports and resolved critical PHP memory bottlenecks.',
-      'Migrated 50–60% of legacy CRM screens to React.js and modular PHP REST APIs.',
-      'Developed Python/FastAPI services for R-YaBot, a RAG-based AI application integrating multiple LLM providers and external AI services.',
+      'Multi-Database Support: Engineered a generic database abstraction layer that added Oracle and SQL Server support to SimpleCRM, a SuiteCRM/Symfony-based product that originally ran only on MySQL.',
+      'Database Performance: Tuned SQL queries, composite indexes, and stored procedures across MySQL, SQL Server, and Oracle, cutting reporting latency by about 40%, and fixed PHP memory bottlenecks in large batch jobs.',
+      'Caching & Background Jobs: Built Redis caching, PHP cron schedulers, and queue workers for SLA escalations, automated notifications, bulk data sync, and periodic reconciliation.',
+      'PHP & SuiteCRM Development: Developed custom modules, V8 APIs, Composer packages, and logic hooks, and led SuiteCRM upgrades. Automated deduplication reduced duplicate customer records by about 30%.',
+      'React.js Modernization: Migrated 50–60% of legacy CRM screens to React.js and modular PHP REST APIs, covering agent workflows, dashboards, and customer tracking.',
+      'Email-to-Ticket: Built an IMAP pipeline supporting Basic Auth, OAuth 2.0, and Microsoft OAuth (XOAUTH2) that turns customer emails and attachments into CRM tickets.',
+      'WhatsApp & Instagram Tickets: Integrated Meta WhatsApp and Instagram messaging through webhooks, creating support tickets from messages and media with automatic agent assignment.',
+      'API Integrations: Built REST APIs and two-way calendar sync with Google Calendar and Microsoft 365 (Graph API, Azure AD), plus Gupshup SMS and WhatsApp messaging.',
+      'Team Leadership & Delivery: Led 4 developers through sprint planning, mentoring, and code reviews. Delivered 5 BFSI CRM implementations with onboarding workflows, AWS S3 document management, and audit tracking.',
+      'DevOps & Security: Set up Docker, Nginx, and GitHub Actions pipelines, and applied prepared statements, CSRF/XSS protection, RBAC, and encrypted secret management.',
+      'AI Product (R-YaBot): Developed Python/FastAPI services for a RAG-based application that connects several LLM providers.',
     ],
     stack: ['PHP 8+', 'SuiteCRM', 'Symfony', 'React.js', 'Python', 'FastAPI', 'RAG', 'REST APIs', 'MySQL', 'SQL Server', 'Oracle', 'Team Leadership'],
   },
@@ -234,52 +252,87 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    category: 'Languages',
-    items: ['PHP 8+ (OOP, SPL)', 'JavaScript (ES6+)', 'TypeScript', 'Python', 'SQL', 'HTML5', 'CSS3'],
+    category: 'PHP & Backend',
+    items: [
+      'PHP 8+ (OOP, MVC, Composer)',
+      'Symfony',
+      'SuiteCRM',
+      'SugarCRM',
+      'REST APIs',
+      'Microservices',
+      'Logic Hooks',
+      'Cron Schedulers',
+      'Python (FastAPI)',
+    ],
   },
   {
     category: 'Frontend',
-    items: ['React.js', 'Redux', 'React Query', 'Zustand', 'Material UI'],
-  },
-  {
-    category: 'Backend & APIs',
     items: [
-      'Symfony',
-      'SuiteCRM',
-      'PHP MVC',
-      'Composer (PSR-4)',
-      'PDO / MySQLi',
-      'FastAPI',
-      'Microservices',
-      'RESTful APIs',
-      'Webhooks',
-      'Queue Workers',
-      'OAuth 2.0',
-      'JWT',
-      'Microsoft Graph API',
-      'Node.js & Express.js (personal projects)',
+      'React.js',
+      'JavaScript (ES6+)',
+      'TypeScript',
+      'HTML5',
+      'CSS3',
+      'Bootstrap',
     ],
   },
   {
     category: 'Databases & Caching',
-    items: ['MySQL', 'Microsoft SQL Server', 'Oracle', 'Redis'],
+    items: [
+      'MySQL',
+      'SQL Server (MSSQL)',
+      'Oracle',
+      'Redis',
+      'Query Optimization',
+      'Indexing',
+      'Stored Procedures',
+    ],
   },
   {
     category: 'Cloud & DevOps',
-    items: ['AWS', 'Docker', 'GitHub Actions', 'Nginx', 'Azure AD', 'Git', 'GitHub'],
+    items: [
+      'AWS S3 (Pre-signed URLs, IAM)',
+      'Docker',
+      'Docker Compose',
+      'Nginx',
+      'GitHub Actions (CI/CD)',
+      'Linux',
+      'Git',
+    ],
   },
   {
-    category: 'AI & Engineering',
+    category: 'Security & Integrations',
     items: [
-      'RAG',
-      'Multi-LLM Integration',
-      'Custom Knowledge Grounding',
+      'OAuth 2.0',
+      'JWT',
+      'RBAC',
+      'CSRF/XSS Protection',
+      'Webhooks',
+      'Microsoft Graph API',
+      'Azure AD',
+      'Meta WhatsApp & Instagram APIs',
+      'IMAP',
+    ],
+  },
+  {
+    category: 'Engineering Practices',
+    items: [
       'PHPUnit',
       'SOLID',
       'Design Patterns',
+      'Code Reviews',
+      'Agile/Scrum',
       'Jira',
       'Postman',
-      'Agile / Scrum',
+      'AI-Assisted Development',
+    ],
+  },
+  {
+    category: 'Personal Projects',
+    items: [
+      'Node.js',
+      'Express.js',
+      'MongoDB',
     ],
   },
 ];

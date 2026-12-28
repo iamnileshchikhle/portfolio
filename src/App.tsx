@@ -95,11 +95,7 @@ export default function App() {
     subject: '',
     message: '',
   });
-  const [contactSubmitting, setContactSubmitting] = useState(false);
-  const [contactFeedback, setContactFeedback] = useState<{
-    type: 'success' | 'error';
-    text: string;
-  } | null>(null);
+  const [contactOpened, setContactOpened] = useState(false);
   const [copiedField, setCopiedField] = useState<'email' | 'secondaryEmail' | 'phone' | null>(null);
   const [portraitFailed, setPortraitFailed] = useState(false);
 
@@ -312,33 +308,13 @@ export default function App() {
     }
   };
 
-  const handleContactSubmit = async (e: React.FormEvent) => {
+  // The site is static, so the message is handed to the visitor's own email app.
+  const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setContactSubmitting(true);
-    setContactFeedback(null);
-    try {
-      const res = await fetch(apiUrl('/api/contact'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(contactForm),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Please check your input and try again.');
-      }
-      setContactFeedback({
-        type: 'success',
-        text: 'Message received. Thank you for reaching out—Nilesh will reply shortly.',
-      });
-      setContactForm({ name: '', email: '', subject: '', message: '' });
-    } catch (err) {
-      setContactFeedback({
-        type: 'error',
-        text: err instanceof Error ? err.message : 'Unable to send message right now.',
-      });
-    } finally {
-      setContactSubmitting(false);
-    }
+    const subject = contactForm.subject.trim() || 'Portfolio inquiry';
+    const body = `${contactForm.message}\n\n${contactForm.name}\n${contactForm.email}`;
+    window.location.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setContactOpened(true);
   };
 
   const navLinks = [
@@ -593,7 +569,11 @@ export default function App() {
           {/* Bento Showcase Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {filteredProjects.map((project, index) => {
-              const isFlagship = project.featured && selectedCategory === 'All' && index === 0;
+              // With an even count, the last project also spans both columns so no gap is left.
+              const fillsLastRow =
+                index === filteredProjects.length - 1 && filteredProjects.length % 2 === 0;
+              const isFlagship =
+                selectedCategory === 'All' && ((project.featured && index === 0) || fillsLastRow);
               return (
                 <article
                   key={project.id}
@@ -934,8 +914,7 @@ export default function App() {
                   Currently open to new senior engineering opportunities
                 </h2>
                 <p className="text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-                  Actively interviewing for Senior Full-Stack Engineer (PHP / React.js),
-                  API Architecture, Enterprise CRM, and MuleSoft Integration roles. Available to join immediately.
+                  Actively interviewing for senior backend, PHP and full-stack (PHP / React.js) roles. Available to join immediately.
                 </p>
               </div>
 
@@ -1081,31 +1060,20 @@ export default function App() {
                 />
               </div>
 
-              {contactFeedback && (
-                <p
-                  role="status"
-                  className={`text-xs font-medium ${
-                    contactFeedback.type === 'success'
-                      ? 'text-emerald-700 dark:text-emerald-400'
-                      : 'text-red-600 dark:text-red-400'
-                  }`}
-                >
-                  {contactFeedback.text}
+              {contactOpened && (
+                <p role="status" className="text-sm text-[#27272A] dark:text-[#E4E4E7]">
+                  Your email app should now be open with this message ready to send. If nothing
+                  opened, write to {PROFILE.email}.
                 </p>
               )}
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                 <button
                   type="submit"
-                  disabled={contactSubmitting}
                   className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
                 >
-                  {contactSubmitting ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Send className="h-4 w-4" />
-                  )}
-                  <span>Send Message</span>
+                  <Send className="h-4 w-4" />
+                  <span>Continue in email</span>
                 </button>
                 <a
                   href={`mailto:${PROFILE.email}`}
