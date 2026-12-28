@@ -183,7 +183,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       'Developed custom V8 REST APIs, automated logic hooks, data deduplication engines, and granular RBAC aligned with BFSI data security standards.',
       'Optimized SQL queries and indexes to improve reporting latency by approximately 40%, and reduced duplicate customer records by approximately 30%.',
     ],
-    stack: ['React.js', 'PHP MVC', 'SuiteCRM', 'Microsoft Graph API', 'MySQL', 'SQL Server', 'Oracle'],
+    stack: ['React.js', 'Redux', 'Material UI', 'PHP MVC', 'SuiteCRM', 'Microsoft Graph API', 'MySQL', 'SQL Server', 'Oracle'],
     coverImage: studioImage,
   },
   {
@@ -238,7 +238,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Database Performance: Tuned SQL queries, composite indexes, and stored procedures across MySQL, SQL Server, and Oracle, cutting reporting latency by about 40%, and fixed PHP memory bottlenecks in large batch jobs.',
       'Caching & Background Jobs: Built Redis caching, PHP cron schedulers, and queue workers for SLA escalations, automated notifications, bulk data sync, and periodic reconciliation.',
       'PHP & SuiteCRM Development: Developed custom modules, V8 APIs, Composer packages, and logic hooks, and led SuiteCRM upgrades. Automated deduplication reduced duplicate customer records by about 30%.',
-      'React.js Modernization: Migrated 50–60% of legacy CRM screens to React.js and modular PHP REST APIs, covering agent workflows, dashboards, and customer tracking.',
+      'React.js Modernization: Led the migration of 50–60% of legacy CRM screens to React.js, Redux, and Material UI with modular PHP REST APIs, covering agent workflows, dashboards, and customer tracking.',
       'Email-to-Ticket: Built an IMAP pipeline supporting Basic Auth, OAuth 2.0, and Microsoft OAuth (XOAUTH2) that turns customer emails and attachments into CRM tickets.',
       'WhatsApp & Instagram Tickets: Integrated Meta WhatsApp and Instagram messaging through webhooks, creating support tickets from messages and media with automatic agent assignment.',
       'API Integrations: Built REST APIs and two-way calendar sync with Google Calendar and Microsoft 365 (Graph API, Azure AD), plus Gupshup SMS and WhatsApp messaging.',
@@ -269,6 +269,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
     category: 'Frontend',
     items: [
       'React.js',
+      'Redux',
+      'Material UI',
       'JavaScript (ES6+)',
       'HTML5',
       'CSS3',
