@@ -14,6 +14,7 @@ import {
   Phone,
   RefreshCw,
   Send,
+  Snowflake,
   Sun,
   UploadCloud,
   X,
@@ -31,6 +32,10 @@ import {
 import { ProjectLightbox, type LightboxProject } from './components/ProjectLightbox';
 import { ResumeModal } from './components/ResumeModal';
 import { DeployModal } from './components/DeployModal';
+import { DailyChallenge } from './components/DailyChallenge';
+import { PortfolioSearch } from './components/PortfolioSearch';
+import { SnowLedge } from './components/SnowLedge';
+import { SnowScene } from './components/SnowScene';
 import {
   apiUrl,
   githubCacheUrl,
@@ -53,6 +58,13 @@ type ProjectCategoryFilter = (typeof CATEGORIES)[number];
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(false);
+  const [snowOn, setSnowOn] = useState(() => {
+    try {
+      return window.localStorage.getItem('portfolio_snow') !== 'off';
+    } catch {
+      return true;
+    }
+  });
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategoryFilter>('All');
 
@@ -100,6 +112,16 @@ export default function App() {
       root.classList.remove('dark');
     }
   }, [darkMode]);
+
+  const toggleSnow = () => {
+    const next = !snowOn;
+    setSnowOn(next);
+    try {
+      window.localStorage.setItem('portfolio_snow', next ? 'on' : 'off');
+    } catch {
+      // the choice just won't be remembered
+    }
+  };
 
   const fetchOAuthStatus = useCallback(
     async (sidOverride?: string | null) => {
@@ -329,6 +351,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen print:min-h-0 bg-[#FAFAFA] dark:bg-[#0B0C0F] print:bg-white text-[#111111] dark:text-[#F4F4F5] transition-colors duration-200">
+      <SnowScene enabled={snowOn} dark={darkMode} />
+
       {/* Top Navigation Bar — Strict 3-Zone Contract */}
       <header className="sticky top-0 z-40 print:hidden border-b border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA]/95 dark:bg-[#0B0C0F]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-6 py-4">
@@ -398,7 +422,7 @@ export default function App() {
         )}
       </header>
 
-      <main id="top" className="mx-auto max-w-6xl px-6 print:hidden">
+      <main id="top" className="relative z-10 mx-auto max-w-6xl px-6 print:hidden">
         {/* Hero Split-Screen Section */}
         <section className="pt-14 pb-12 lg:pt-20 lg:pb-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
@@ -417,6 +441,8 @@ export default function App() {
                   {PROFILE.bio}
                 </p>
               </div>
+
+              <PortfolioSearch onOpenProject={(project) => openCuratedProject(project)} />
 
               <div className="space-y-6">
                 <div className="flex flex-wrap items-center gap-3">
@@ -465,6 +491,15 @@ export default function App() {
                   >
                     {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
                     <span>{darkMode ? 'Light mode' : 'Dark mode'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleSnow}
+                    aria-pressed={snowOn}
+                    className="inline-flex items-center gap-1.5 hover:text-[#111111] dark:hover:text-white transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    <Snowflake className="h-4 w-4" />
+                    <span>{snowOn ? 'Stop the snow' : 'Let it snow'}</span>
                   </button>
                 </div>
               </div>
@@ -515,6 +550,8 @@ export default function App() {
             ))}
           </div>
         </section>
+
+        <DailyChallenge />
 
         {/* Selected Projects — Editorial Bento Grid */}
         <section id="work" className="py-16 lg:py-20 border-b border-[#E4E4E7] dark:border-[#27272A]">
@@ -766,7 +803,7 @@ export default function App() {
 
           <div className="divide-y divide-[#E4E4E7] dark:divide-[#27272A] border-t border-[#E4E4E7] dark:border-[#27272A]">
             {EXPERIENCES.map((exp) => (
-              <div key={exp.id} className="grid grid-cols-1 lg:grid-cols-12 gap-6 py-8">
+              <div key={exp.id} id={`experience-${exp.id}`} className="grid grid-cols-1 lg:grid-cols-12 gap-6 py-8">
                 <div className="lg:col-span-4 space-y-1">
                   <p className="font-mono text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] tabular-nums">
                     {exp.period}
@@ -789,7 +826,7 @@ export default function App() {
 
                   <ul className="space-y-2 text-sm text-[#27272A] dark:text-[#D4D4D8]">
                     {exp.highlights.map((item, idx) => (
-                      <li key={idx} className="flex gap-3 leading-relaxed">
+                      <li key={idx} id={`experience-${exp.id}-${idx}`} className="flex gap-3 leading-relaxed">
                         <span className="font-mono text-xs text-[#71717A] pt-0.5 tabular-nums">
                           —
                         </span>
@@ -823,9 +860,10 @@ export default function App() {
             </div>
 
             <div className="lg:col-span-8 divide-y divide-[#E4E4E7] dark:divide-[#27272A] border-y border-[#E4E4E7] dark:border-[#27272A]">
-              {SKILL_GROUPS.map((group) => (
+              {SKILL_GROUPS.map((group, index) => (
                 <div
                   key={group.category}
+                  id={`skill-group-${index}`}
                   className="grid grid-cols-1 sm:grid-cols-12 gap-3 py-5 items-baseline"
                 >
                   <h3 className="sm:col-span-4 text-sm font-semibold text-[#111111] dark:text-white">
@@ -855,8 +893,10 @@ export default function App() {
             {CREDENTIALS.map((cred) => (
               <div
                 key={cred.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#111318] p-6"
+                id={`credential-${cred.id}`}
+                className="relative flex flex-col justify-between rounded-2xl border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#111318] p-6"
               >
+                <SnowLedge />
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] tabular-nums">
                     <span>{cred.kind}</span>
@@ -978,8 +1018,9 @@ export default function App() {
 
             <form
               onSubmit={handleContactSubmit}
-              className="lg:col-span-7 rounded-2xl border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#111318] p-6 md:p-8 space-y-5"
+              className="relative lg:col-span-7 rounded-2xl border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#111318] p-6 md:p-8 space-y-5"
             >
+              <SnowLedge />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label htmlFor="contact-name" className="block text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
@@ -1079,7 +1120,7 @@ export default function App() {
       </main>
 
       {/* Quiet Editorial Footer */}
-      <footer className="border-t border-[#E4E4E7] dark:border-[#27272A] py-8 print:hidden">
+      <footer className="relative z-10 border-t border-[#E4E4E7] dark:border-[#27272A] py-8 print:hidden">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 text-xs text-[#71717A] dark:text-[#A1A1AA]">
           <p>© {new Date().getFullYear()} {PROFILE.name}. Built with React, TypeScript &amp; Node.js.</p>
           <div className="flex flex-wrap items-center gap-5">
