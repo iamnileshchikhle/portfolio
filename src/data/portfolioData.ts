@@ -78,7 +78,7 @@ export const PROFILE = {
   role: 'Senior Software Engineer · Full-Stack Development',
   availability: 'Immediate Joiner · Open to New Opportunities',
   headline: 'Architecting and modernizing enterprise BFSI and CRM platforms.',
-  bio: 'Senior Software Engineer with 5 years of experience in PHP 8+, SuiteCRM and Symfony, building BFSI and CRM platforms, with hands-on React.js and Node.js work. Engineered a database abstraction layer that brought Oracle and SQL Server support to a MySQL-only product. Led a 4-developer team, delivered 5+ CRM implementations, and cut reporting latency by about 40%.',
+  bio: 'Senior Software Engineer with 5 years of experience, hands-on in PHP 8+ and React.js, building BFSI and CRM platforms with SuiteCRM, Symfony and Node.js. Engineered a database abstraction layer that brought Oracle and SQL Server support to a MySQL-only product. Led a 4-developer team, delivered 5+ CRM implementations, and cut reporting latency by about 40%.',
   aboutExtended:
     'At SimpleWorks Solutions Pvt. Ltd. (Nov 2021 – Oct 2026), I grew from Software Developer to Senior Software Engineer, led a 4-developer team, delivered 5+ CRM implementations, modernized 50–60% of legacy CRM UIs, and reduced reporting latency by approximately 40%. I also developed Python/FastAPI services for R-YaBot, a RAG-based application integrating multiple LLM providers and external AI services.',
   location: 'Nagpur, Maharashtra, India',

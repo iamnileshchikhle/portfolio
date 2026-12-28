@@ -32,7 +32,7 @@
 
 ## About Me
 
-I'm a **Senior Software Engineer** with **5 years of experience** architecting and modernizing enterprise BFSI and CRM platforms in **PHP 8+, SuiteCRM, Symfony, and SQL**, with hands-on **React.js and Node.js** work. I specialize in distributed REST APIs, database optimization, Docker, CI/CD, and RAG-based multi-LLM applications.
+I'm a **Senior Software Engineer** with **5 years of experience** architecting and modernizing enterprise BFSI and CRM platforms with hands-on **PHP 8+ and React.js**, plus **SuiteCRM, Symfony, Node.js, and SQL**. I specialize in distributed REST APIs, database optimization, Docker, CI/CD, and RAG-based multi-LLM applications.
 
 At **SimpleWorks Solutions Pvt. Ltd.** (`Nov 2021 – Oct 2026`), I led a **4-developer team**, delivered **5+ CRM implementations**, modernized **50–60% of legacy UIs**, and cut reporting latency by **40%**. I also developed Python/FastAPI services for R-YaBot, a RAG application integrating multiple LLM providers and external AI services.
 
