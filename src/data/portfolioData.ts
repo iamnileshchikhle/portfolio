@@ -270,7 +270,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
     items: [
       'React.js',
       'JavaScript (ES6+)',
-      'TypeScript',
       'HTML5',
       'CSS3',
       'Bootstrap',
@@ -332,6 +331,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     items: [
       'Node.js',
       'Express.js',
+      'TypeScript',
       'MongoDB',
     ],
   },

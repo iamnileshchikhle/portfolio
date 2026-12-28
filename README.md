@@ -55,12 +55,12 @@ At **SimpleWorks Solutions Pvt. Ltd.** (`Nov 2021 – Oct 2026`), I led a **4-de
 | Domain | Technologies & Practices |
 | :--- | :--- |
 | **PHP & Backend** | `PHP 8+ (OOP, MVC, Composer)` · `Symfony` · `SuiteCRM` · `SugarCRM` · `REST APIs` · `Microservices` · `Logic Hooks` · `Cron Schedulers` · `Python (FastAPI)` |
-| **Frontend** | `React.js` · `JavaScript (ES6+)` · `TypeScript` · `HTML5` · `CSS3` · `Bootstrap` |
+| **Frontend** | `React.js` · `JavaScript (ES6+)` · `HTML5` · `CSS3` · `Bootstrap` |
 | **Databases & Caching** | `MySQL` · `SQL Server (MSSQL)` · `Oracle` · `Redis` · `Query Optimization` · `Indexing` · `Stored Procedures` |
 | **Cloud & DevOps** | `AWS S3 (Pre-signed URLs, IAM)` · `Docker` · `Docker Compose` · `Nginx` · `GitHub Actions (CI/CD)` · `Linux` · `Git` |
 | **Security & Integrations** | `OAuth 2.0` · `JWT` · `RBAC` · `CSRF/XSS Protection` · `Webhooks` · `Microsoft Graph API` · `Azure AD` · `Meta WhatsApp & Instagram APIs` · `IMAP` |
 | **Engineering Practices** | `PHPUnit` · `SOLID` · `Design Patterns` · `Code Reviews` · `Agile/Scrum` · `Jira` · `Postman` · `AI-Assisted Development` |
-| **Personal Projects** | `Node.js` · `Express.js` · `MongoDB` |
+| **Personal Projects** | `Node.js` · `Express.js` · `TypeScript` · `MongoDB` |
 
 ---
 
