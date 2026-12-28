@@ -165,7 +165,7 @@ Optional environment variables in `.env` (see `.env.example`):
 
 ## Connect With Me
 
-Currently open to **Senior Full-Stack Engineer**, **API Architecture**, **Enterprise CRM**, and **MuleSoft Integration** opportunities (**Immediate Joiner**).
+Currently open to senior **backend**, **PHP**, and **full-stack (PHP / React.js)** roles (**Immediate Joiner**).
 
 - **Career Email:** [nilesh.chikhle.career@gmail.com](mailto:nilesh.chikhle.career@gmail.com)
 - **Personal Email:** [chikhlenilesh@gmail.com](mailto:chikhlenilesh@gmail.com)
