@@ -167,7 +167,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
 
             <section className="space-y-1.5 print:space-y-1 break-inside-avoid">
               <h2 className="text-xs print:text-[11px] font-semibold tracking-wider text-[#52525B] border-b border-[#E4E4E7] pb-1">
-                Education &amp; Certifications
+                Education, Courses &amp; Awards
               </h2>
               <ul className="list-disc pl-4 space-y-1 print:space-y-0.5 text-xs print:text-[10.5px] text-[#3F3F46]">
                 {CREDENTIALS.map((cred) => (

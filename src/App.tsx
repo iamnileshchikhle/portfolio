@@ -878,14 +878,14 @@ export default function App() {
           </div>
         </section>
 
-        {/* Education, Certifications & Recognition — Clean 3-Column Row */}
+        {/* Education, Courses & Recognition — Clean 3-Column Row */}
         <section id="credentials" className="py-16 lg:py-20 border-b border-[#E4E4E7] dark:border-[#27272A]">
           <div className="space-y-2 mb-10">
             <p className="text-xs font-medium text-[#71717A] dark:text-[#A1A1AA]">
-              04. Education, Certifications &amp; Recognition
+              04. Education, Courses &amp; Recognition
             </p>
             <h2 className="font-display text-3xl font-bold tracking-tight text-[#111111] dark:text-white">
-              Academic foundation &amp; verified honors
+              Education, learning &amp; recognition
             </h2>
           </div>
 

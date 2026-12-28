@@ -25,7 +25,7 @@ export interface ExperienceItem {
 
 export interface CredentialItem {
   id: string;
-  kind: 'Education' | 'Certification' | 'Recognition';
+  kind: 'Education' | 'Course' | 'Recognition';
   title: string;
   issuer: string;
   period: string;
@@ -78,9 +78,9 @@ export const PROFILE = {
   role: 'Senior Software Engineer · Full-Stack Development',
   availability: 'Immediate Joiner · Open to New Opportunities',
   headline: 'Architecting and modernizing enterprise BFSI and CRM platforms.',
-  bio: 'Senior Software Engineer with 5 years of experience architecting and modernizing enterprise BFSI and CRM platforms across PHP 8+, React.js, Node.js, Python (FastAPI), and SQL. Led a 4-developer team to deliver 5+ CRM implementations, migrate 50–60% of legacy UIs, and cut reporting latency by 40%. Experienced in distributed REST APIs, database optimization, Docker, CI/CD, and Retrieval-Augmented Generation (RAG) multi-LLM applications.',
+  bio: 'Senior Software Engineer with 5 years of experience in PHP 8+, SuiteCRM and Symfony, building BFSI and CRM platforms, with hands-on React.js and Node.js work. Engineered a database abstraction layer that brought Oracle and SQL Server support to a MySQL-only product. Led a 4-developer team, delivered 5+ CRM implementations, and cut reporting latency by about 40%.',
   aboutExtended:
-    'Over 5 years at SimpleWorks Solutions Pvt. Ltd. (Nov 2021 – Oct 2026), I led a 4-developer team, delivered 5+ CRM implementations, modernized 50–60% of legacy CRM UIs, and reduced reporting latency by approximately 40%. I also developed Python/FastAPI services for R-YaBot, a RAG-based application integrating multiple LLM providers and external AI services.',
+    'At SimpleWorks Solutions Pvt. Ltd. (Nov 2021 – Oct 2026), I grew from Software Developer to Senior Software Engineer, led a 4-developer team, delivered 5+ CRM implementations, modernized 50–60% of legacy CRM UIs, and reduced reporting latency by approximately 40%. I also developed Python/FastAPI services for R-YaBot, a RAG-based application integrating multiple LLM providers and external AI services.',
   location: 'Nagpur, Maharashtra, India',
   email: 'nilesh.chikhle.career@gmail.com',
   secondaryEmail: 'chikhlenilesh@gmail.com',
@@ -210,23 +210,25 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'simpleworks-senior',
-    role: 'Senior Software Engineer',
+    role: 'Senior Software Engineer (joined as Software Developer)',
     company: 'SimpleWorks Solutions Pvt. Ltd.',
     location: 'Nagpur, India',
     period: 'Nov 2021 – Oct 2026',
     summary:
       'Architected and modernized enterprise BFSI and CRM platforms, led a 4-developer team, and delivered full-stack, API, and RAG-based AI solutions.',
     highlights: [
+      'Engineered a database abstraction layer that added Oracle and SQL Server support to a SuiteCRM-based product that originally ran only on MySQL.',
       'Designed modular PHP 8+ backend services using OOP/MVC, reusable React components, and REST APIs for enterprise BFSI applications.',
       'Led 4 developers through sprint planning, task allocation, mentoring, debugging, and pull-request reviews.',
-      'Developed Python/FastAPI services for R-YaBot, a RAG-based AI application integrating multiple LLM providers and external AI services.',
       'Delivered 5+ CRM implementations with customer onboarding, secure AWS document integrations, and audit tracking.',
-      'Migrated 50–60% of legacy CRM screens to React.js and modular PHP REST APIs.',
+      'Built IMAP email-to-ticket creation with Basic Auth, OAuth, and Microsoft OAuth, and automated ticket creation from WhatsApp messages and Instagram DMs.',
       'Built PHP webhook handlers and OAuth 2.0 integrations for Meta WhatsApp, Gupshup, Google Calendar, and Microsoft Graph API.',
       'Led SuiteCRM upgrades; developed custom PHP modules, V8 APIs, logic hooks, RBAC, and automated deduplication, reducing duplicate customer records by approximately 30%.',
       'Optimized SQL queries and indexes to achieve approximately 40% faster reports and resolved critical PHP memory bottlenecks.',
+      'Migrated 50–60% of legacy CRM screens to React.js and modular PHP REST APIs.',
+      'Developed Python/FastAPI services for R-YaBot, a RAG-based AI application integrating multiple LLM providers and external AI services.',
     ],
-    stack: ['PHP 8+', 'React.js', 'Node.js', 'Python', 'FastAPI', 'RAG', 'REST APIs', 'MySQL', 'SQL Server', 'Oracle', 'Team Leadership'],
+    stack: ['PHP 8+', 'SuiteCRM', 'Symfony', 'React.js', 'Node.js', 'Python', 'FastAPI', 'RAG', 'REST APIs', 'MySQL', 'SQL Server', 'Oracle', 'Team Leadership'],
   },
 ];
 
@@ -242,6 +244,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: 'Backend & APIs',
     items: [
+      'Symfony',
+      'SuiteCRM',
       'PHP MVC',
       'Composer (PSR-4)',
       'PDO / MySQLi',
@@ -251,6 +255,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'Microservices',
       'RESTful APIs',
       'Webhooks',
+      'Queue Workers',
       'OAuth 2.0',
       'JWT',
       'Microsoft Graph API',
@@ -269,12 +274,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
     items: [
       'RAG',
       'Multi-LLM Integration',
-      'Claude',
-      'Gemini',
-      'ChatGPT',
-      'Generative AI',
-      'Prompt Engineering',
       'Custom Knowledge Grounding',
+      'PHPUnit',
+      'SOLID',
+      'Design Patterns',
       'Jira',
       'Postman',
       'Agile / Scrum',
@@ -295,13 +298,13 @@ export const CREDENTIALS: CredentialItem[] = [
   },
   {
     id: 'gcp-genai-leader',
-    kind: 'Certification',
-    title: 'Be a Generative AI Leader',
-    issuer: 'Google Cloud Certification',
+    kind: 'Course',
+    title: 'Generative AI Leader exam-prep course',
+    issuer: 'Udemy (in28Minutes)',
     period: 'Oct 2026',
-    highlight: 'Verified Credential',
+    highlight: 'Course Completion',
     details:
-      'Validated fluency in enterprise generative AI strategy, LLM grounding, responsible AI governance, and designing production AI-assisted workflows.',
+      'Completed a 9-hour course preparing for the Google Cloud Generative AI Leader exam.',
   },
   {
     id: 'shining-star',

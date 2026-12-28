@@ -155,7 +155,7 @@ export function generateStandalonePortfolioHtml(): string {
       ${skillRows}
     </section>
     <section id="credentials">
-      <h2>Education, Certifications &amp; Recognition</h2>
+      <h2>Education, Courses &amp; Recognition</h2>
       ${credentialRows}
     </section>
     <section id="contact" style="border-bottom:none;">

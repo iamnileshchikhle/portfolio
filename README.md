@@ -32,7 +32,7 @@
 
 ## About Me
 
-I'm a **Senior Software Engineer** with **5 years of experience** architecting and modernizing enterprise BFSI and CRM platforms across **PHP 8+, React.js, Node.js, Python (FastAPI), and SQL**. I specialize in distributed REST APIs, database optimization, Docker, CI/CD, and RAG-based multi-LLM applications.
+I'm a **Senior Software Engineer** with **5 years of experience** architecting and modernizing enterprise BFSI and CRM platforms in **PHP 8+, SuiteCRM, Symfony, and SQL**, with hands-on **React.js and Node.js** work. I specialize in distributed REST APIs, database optimization, Docker, CI/CD, and RAG-based multi-LLM applications.
 
 At **SimpleWorks Solutions Pvt. Ltd.** (`Nov 2021 – Oct 2026`), I led a **4-developer team**, delivered **5+ CRM implementations**, modernized **50–60% of legacy UIs**, and cut reporting latency by **40%**. I also developed Python/FastAPI services for R-YaBot, a RAG application integrating multiple LLM providers and external AI services.
 
@@ -59,15 +59,16 @@ At **SimpleWorks Solutions Pvt. Ltd.** (`Nov 2021 – Oct 2026`), I led a **4-de
 | **Backend & APIs** | `PHP MVC` · `Composer (PSR-4)` · `PDO/MySQLi` · `Node.js` · `Express.js` · `FastAPI` · `Microservices` · `REST APIs` · `Webhooks` · `OAuth 2.0` · `JWT` · `Microsoft Graph API` |
 | **Databases & Caching** | `MySQL` · `SQL Server` · `Oracle` · `Redis` |
 | **Cloud & DevOps** | `AWS` · `Docker` · `GitHub Actions` · `Nginx` · `Azure AD` · `Git` · `GitHub` |
-| **AI & Engineering** | `RAG` · `Multi-LLM Integration` · `Claude` · `Gemini` · `ChatGPT` · `Generative AI` · `Prompt Engineering` · `Custom Knowledge Grounding` · `Jira` · `Postman` · `Agile/Scrum` |
+| **AI & Engineering** | `RAG` · `Multi-LLM Integration` · `Custom Knowledge Grounding` · `Jira` · `Postman` · `Agile/Scrum` |
 
 ---
 
 ## Professional Experience
 
-### Senior Software Engineer · SimpleWorks Solutions Pvt. Ltd. — Nagpur, India
+### Senior Software Engineer (joined as Software Developer) · SimpleWorks Solutions Pvt. Ltd. — Nagpur, India
 `Nov 2021 – Oct 2026`
 
+- **Database Abstraction:** Engineered a layer that added Oracle and SQL Server support to a SuiteCRM-based product that originally ran only on MySQL.
 - **System Architecture:** Designed modular PHP 8+ backend services using OOP/MVC, reusable React components, and REST APIs for scalable enterprise BFSI applications.
 - **Team Leadership:** Led 4 developers through sprint planning, task allocation, technical mentoring, debugging, and pull-request reviews.
 - **AI Product Engineering (R-YaBot):** Developed Python/FastAPI services for a RAG-based application integrating multiple LLM providers and external AI services.
@@ -114,10 +115,10 @@ At **SimpleWorks Solutions Pvt. Ltd.** (`Nov 2021 – Oct 2026`), I led a **4-de
 
 ---
 
-## Education, Certifications & Recognition
+## Education, Courses & Recognition
 
 - **Bachelor of Technology (B.Tech) — Computer Science** · G.H. Raisoni University *(2021)*
-- **Be a Generative AI Leader** · Google Cloud Certification *(Completed Oct 2026)*
+- **Generative AI Leader exam-prep course** · Udemy, in28Minutes *(Completed Oct 2026)*
 - **Shining Star Award** · SimpleWorks Solutions Pvt. Ltd.
 
 ---
