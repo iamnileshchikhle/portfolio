@@ -78,7 +78,7 @@ export const PROFILE = {
   role: 'Senior Software Engineer · Full-Stack Development',
   availability: 'Immediate Joiner · Open to New Opportunities',
   headline: 'Architecting and modernizing enterprise BFSI and CRM platforms.',
-  bio: 'Senior Software Engineer with 5 years of experience, hands-on in PHP 8+ and React.js, building BFSI and CRM platforms with SuiteCRM, Symfony and Node.js. Engineered a database abstraction layer that brought Oracle and SQL Server support to a MySQL-only product. Led a 4-developer team, delivered 5+ CRM implementations, and cut reporting latency by about 40%.',
+  bio: 'Senior Software Engineer with 5 years of experience, hands-on in PHP 8+ and React.js, building BFSI and CRM platforms with SuiteCRM and Symfony. Engineered a database abstraction layer that brought Oracle and SQL Server support to a MySQL-only product. Led a 4-developer team, delivered 5+ CRM implementations, and cut reporting latency by about 40%.',
   aboutExtended:
     'At SimpleWorks Solutions Pvt. Ltd. (Nov 2021 – Oct 2026), I grew from Software Developer to Senior Software Engineer, led a 4-developer team, delivered 5+ CRM implementations, modernized 50–60% of legacy CRM UIs, and reduced reporting latency by approximately 40%. I also developed Python/FastAPI services for R-YaBot, a RAG-based application integrating multiple LLM providers and external AI services.',
   location: 'Nagpur, Maharashtra, India',
@@ -96,7 +96,7 @@ export const PROOF_METRICS: PortfolioMetric[] = [
   {
     value: '5 Years',
     label: 'Full-Stack & API Experience',
-    context: 'BFSI & enterprise CRM systems with React.js, Node.js, PHP & SQL',
+    context: 'BFSI & enterprise CRM systems with PHP, React.js & SQL',
   },
   {
     value: '5+ CRM',
@@ -166,7 +166,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       'Developed custom V8 REST APIs, automated logic hooks, data deduplication engines, and granular RBAC aligned with BFSI data security standards.',
       'Optimized SQL queries and indexes to improve reporting latency by approximately 40%, and reduced duplicate customer records by approximately 30%.',
     ],
-    stack: ['React.js', 'Node.js', 'PHP MVC', 'SuiteCRM', 'Microsoft Graph API', 'MySQL', 'SQL Server', 'Oracle'],
+    stack: ['React.js', 'PHP MVC', 'SuiteCRM', 'Microsoft Graph API', 'MySQL', 'SQL Server', 'Oracle'],
     coverImage: studioImage,
   },
   {
@@ -228,7 +228,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Migrated 50–60% of legacy CRM screens to React.js and modular PHP REST APIs.',
       'Developed Python/FastAPI services for R-YaBot, a RAG-based AI application integrating multiple LLM providers and external AI services.',
     ],
-    stack: ['PHP 8+', 'SuiteCRM', 'Symfony', 'React.js', 'Node.js', 'Python', 'FastAPI', 'RAG', 'REST APIs', 'MySQL', 'SQL Server', 'Oracle', 'Team Leadership'],
+    stack: ['PHP 8+', 'SuiteCRM', 'Symfony', 'React.js', 'Python', 'FastAPI', 'RAG', 'REST APIs', 'MySQL', 'SQL Server', 'Oracle', 'Team Leadership'],
   },
 ];
 
@@ -249,8 +249,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'PHP MVC',
       'Composer (PSR-4)',
       'PDO / MySQLi',
-      'Node.js',
-      'Express.js',
       'FastAPI',
       'Microservices',
       'RESTful APIs',
@@ -259,6 +257,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'OAuth 2.0',
       'JWT',
       'Microsoft Graph API',
+      'Node.js & Express.js (personal projects)',
     ],
   },
   {

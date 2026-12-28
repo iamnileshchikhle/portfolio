@@ -152,7 +152,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
 
             <section className="space-y-2 print:space-y-1.5 break-inside-avoid">
               <h2 className="text-xs print:text-[11px] font-semibold tracking-wider text-[#52525B] border-b border-[#E4E4E7] pb-1">
-                Key Projects
+                Personal Projects
               </h2>
               {RESUME_PROJECTS.map((proj) => (
                 <div key={proj.title} className="space-y-0.5">

@@ -934,7 +934,7 @@ export default function App() {
                   Currently open to new senior engineering opportunities
                 </h2>
                 <p className="text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-                  Actively interviewing for Senior Full-Stack Engineer (React.js / Node.js / PHP),
+                  Actively interviewing for Senior Full-Stack Engineer (PHP / React.js),
                   API Architecture, Enterprise CRM, and MuleSoft Integration roles. Available to join immediately.
                 </p>
               </div>
