@@ -34,6 +34,7 @@ import { ResumeModal } from './components/ResumeModal';
 import { DeployModal } from './components/DeployModal';
 import { DailyChallenge } from './components/DailyChallenge';
 import { PortfolioSearch } from './components/PortfolioSearch';
+import { SlideSwitch } from './components/SlideSwitch';
 import { SnowLedge } from './components/SnowLedge';
 import { SnowScene } from './components/SnowScene';
 import {
@@ -57,7 +58,13 @@ const CATEGORIES = ['All', 'Full-Stack', 'Frontend', 'Backend', 'Enterprise'] as
 type ProjectCategoryFilter = (typeof CATEGORIES)[number];
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => {
+    try {
+      return window.localStorage.getItem('portfolio_theme') === 'dark';
+    } catch {
+      return false;
+    }
+  });
   const [snowOn, setSnowOn] = useState(() => {
     try {
       return window.localStorage.getItem('portfolio_snow') !== 'off';
@@ -108,6 +115,16 @@ export default function App() {
       root.classList.remove('dark');
     }
   }, [darkMode]);
+
+  const toggleTheme = () => {
+    const next = !darkMode;
+    setDarkMode(next);
+    try {
+      window.localStorage.setItem('portfolio_theme', next ? 'dark' : 'light');
+    } catch {
+      // the choice just won't be remembered
+    }
+  };
 
   const toggleSnow = () => {
     const next = !snowOn;
@@ -325,6 +342,23 @@ export default function App() {
     { href: '#contact', label: 'Contact' },
   ];
 
+  const themeSwitch = (
+    <SlideSwitch
+      checked={darkMode}
+      onChange={toggleTheme}
+      label="Dark mode"
+      icon={darkMode ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
+    />
+  );
+  const snowSwitch = (
+    <SlideSwitch
+      checked={snowOn}
+      onChange={toggleSnow}
+      label="Snow"
+      icon={<Snowflake className="h-3.5 w-3.5" />}
+    />
+  );
+
   return (
     <div className="min-h-screen print:min-h-0 bg-[#FAFAFA] dark:bg-[#0B0C0F] print:bg-white text-[#111111] dark:text-[#F4F4F5] transition-colors duration-200">
       <SnowScene enabled={snowOn} dark={darkMode} />
@@ -343,7 +377,7 @@ export default function App() {
           {/* Zone 2: 5 Single-Line Navigation Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#52525B] dark:text-[#A1A1AA]"
+            className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#52525B] dark:text-[#A1A1AA]"
           >
             {navLinks.map((link) => (
               <a
@@ -356,8 +390,12 @@ export default function App() {
             ))}
           </nav>
 
-          {/* Zone 3: 1 Primary Action (+ Mobile Menu Button on small screens) */}
+          {/* Zone 3: Snow and theme switches, primary action, menu button on small screens */}
           <div className="flex items-center gap-3 shrink-0">
+            <div className="hidden sm:flex items-center gap-3">
+              {snowSwitch}
+              {themeSwitch}
+            </div>
             <button
               type="button"
               onClick={() => setResumeOpen(true)}
@@ -369,7 +407,7 @@ export default function App() {
               type="button"
               onClick={() => setMobileNavOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
-              className="md:hidden flex h-9 w-9 items-center justify-center rounded-lg border border-[#E4E4E7] dark:border-[#27272A] text-[#111111] dark:text-white cursor-pointer"
+              className="lg:hidden flex h-9 w-9 items-center justify-center rounded-lg border border-[#E4E4E7] dark:border-[#27272A] text-[#111111] dark:text-white cursor-pointer"
             >
               {mobileNavOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -380,7 +418,7 @@ export default function App() {
         {mobileNavOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="md:hidden border-t border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#111318] px-6 py-4"
+            className="lg:hidden border-t border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#111318] px-6 py-4"
           >
             <div className="flex flex-col gap-3">
               {navLinks.map((link) => (
@@ -393,6 +431,16 @@ export default function App() {
                   {link.label}
                 </a>
               ))}
+              <div className="sm:hidden mt-1 space-y-3 border-t border-[#E4E4E7] dark:border-[#27272A] pt-4 text-sm font-medium text-[#52525B] dark:text-[#A1A1AA]">
+                <div className="flex items-center justify-between">
+                  <span>Snow</span>
+                  {snowSwitch}
+                </div>
+                <div className="flex items-center justify-between">
+                  <span>Dark mode</span>
+                  {themeSwitch}
+                </div>
+              </div>
             </div>
           </nav>
         )}
@@ -459,24 +507,6 @@ export default function App() {
                     <Linkedin className="h-4 w-4" />
                     <span>LinkedIn</span>
                   </a>
-                  <button
-                    type="button"
-                    onClick={() => setDarkMode((prev) => !prev)}
-                    aria-label="Switch color theme"
-                    className="inline-flex items-center gap-1.5 hover:text-[#111111] dark:hover:text-white transition-colors whitespace-nowrap cursor-pointer"
-                  >
-                    {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-                    <span>{darkMode ? 'Light mode' : 'Dark mode'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={toggleSnow}
-                    aria-pressed={snowOn}
-                    className="inline-flex items-center gap-1.5 hover:text-[#111111] dark:hover:text-white transition-colors whitespace-nowrap cursor-pointer"
-                  >
-                    <Snowflake className="h-4 w-4" />
-                    <span>{snowOn ? 'Stop the snow' : 'Let it snow'}</span>
-                  </button>
                 </div>
               </div>
             </div>
