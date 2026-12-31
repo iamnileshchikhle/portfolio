@@ -4,6 +4,7 @@ import {
   CREDENTIALS,
   EXPERIENCES,
   FEATURED_PROJECTS,
+  OPEN_TO_WORK,
   PROFILE,
   SKILL_GROUPS,
   type FeaturedProject,
@@ -13,7 +14,7 @@ import { SnowLedge } from './SnowLedge';
 
 interface SearchEntry {
   id: string;
-  kind: 'Project' | 'Experience' | 'Skills' | 'Credential';
+  kind: 'Project' | 'Experience' | 'Skills' | 'Credential' | 'Availability';
   title: string;
   detail: string;
   haystack: string;
@@ -26,6 +27,16 @@ const SUGGESTIONS = ['PHP', 'React.js', 'OAuth', 'Reporting', 'Mentoring', 'RAG'
 const MAX_RESULTS = 7;
 
 const ENTRIES: SearchEntry[] = [
+  {
+    id: 'availability',
+    kind: 'Availability',
+    title: `Open to work in ${OPEN_TO_WORK.year}`,
+    detail: OPEN_TO_WORK.details.map(({ value }) => value).join(' · '),
+    haystack: `availability notice period relocation ${OPEN_TO_WORK.details
+      .map(({ label, value }) => `${label} ${value}`)
+      .join(' ')}`,
+    targetId: 'open-to-work',
+  },
   ...FEATURED_PROJECTS.map((project) => ({
     id: `project-${project.id}`,
     kind: 'Project' as const,

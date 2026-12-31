@@ -4,6 +4,7 @@ import {
   Check,
   Code2,
   Copy,
+  Download,
   Github,
   Linkedin,
   Loader2,
@@ -16,7 +17,6 @@ import {
   Send,
   Snowflake,
   Sun,
-  UploadCloud,
   X,
 } from 'lucide-react';
 import {
@@ -33,6 +33,8 @@ import { ProjectLightbox, type LightboxProject } from './components/ProjectLight
 import { ResumeModal } from './components/ResumeModal';
 import { DeployModal } from './components/DeployModal';
 import { DailyChallenge } from './components/DailyChallenge';
+import { NewYear } from './components/NewYear';
+import { OpenToWork } from './components/OpenToWork';
 import { PortfolioSearch } from './components/PortfolioSearch';
 import { SlideSwitch } from './components/SlideSwitch';
 import { SnowLedge } from './components/SnowLedge';
@@ -362,6 +364,7 @@ export default function App() {
   return (
     <div className="min-h-screen print:min-h-0 bg-[#FAFAFA] dark:bg-[#0B0C0F] print:bg-white text-[#111111] dark:text-[#F4F4F5] transition-colors duration-200">
       <SnowScene enabled={snowOn} dark={darkMode} />
+      <NewYear dark={darkMode} />
 
       {/* Top Navigation Bar — Strict 3-Zone Contract */}
       <header className="sticky top-0 z-40 print:hidden border-b border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA]/95 dark:bg-[#0B0C0F]/95 backdrop-blur-md">
@@ -477,14 +480,14 @@ export default function App() {
                     <span>Explore Selected Work</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
-                  <button
-                    type="button"
-                    onClick={() => setDeployOpen(true)}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#111111] dark:text-[#F4F4F5] border border-[#E4E4E7] dark:border-[#27272A] hover:bg-[#F4F4F5] dark:hover:bg-[#181A20] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                  <a
+                    href={`${import.meta.env.BASE_URL}Nilesh_Chikhle_Resume.pdf`}
+                    download
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#111111] dark:text-[#F4F4F5] border border-[#E4E4E7] dark:border-[#27272A] hover:bg-[#F4F4F5] dark:hover:bg-[#181A20] rounded-lg transition-colors whitespace-nowrap"
                   >
-                    <UploadCloud className="h-4 w-4" />
-                    <span>GitHub Sync &amp; Deploy</span>
-                  </button>
+                    <Download className="h-4 w-4" />
+                    <span>Download Resume</span>
+                  </a>
                 </div>
 
                 {/* Quiet Social & Utility Links */}
@@ -556,6 +559,8 @@ export default function App() {
             ))}
           </div>
         </section>
+
+        <OpenToWork />
 
         <DailyChallenge />
 

@@ -93,6 +93,20 @@ export const PROFILE = {
   studioImage,
 };
 
+export const OPEN_TO_WORK = {
+  year: 2027,
+  details: [
+    {
+      label: 'Roles',
+      value: 'Senior PHP Developer, Senior Backend Engineer, Full-Stack Engineer (PHP / React.js)',
+    },
+    { label: 'Joining', value: 'Immediately' },
+    { label: 'Locations', value: 'Nagpur, Pune, Bangalore, Hyderabad, Mumbai, or remote in India' },
+    { label: 'Work style', value: 'Office, hybrid or remote' },
+    { label: 'Job type', value: 'Full-time, permanent' },
+  ],
+};
+
 export const PROOF_METRICS: PortfolioMetric[] = [
   {
     value: '5 Years',
