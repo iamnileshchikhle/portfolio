@@ -9,8 +9,6 @@ import {
   SKILL_GROUPS,
   type FeaturedProject,
 } from '../data/portfolioData';
-import { shakeLedge } from '../utils/snowLedges';
-import { SnowLedge } from './SnowLedge';
 
 interface SearchEntry {
   id: string;
@@ -152,7 +150,6 @@ export function PortfolioSearch({ onOpenProject }: PortfolioSearchProps) {
     setQuery(value);
     setActive(0);
     setOpen(true);
-    shakeLedge('search');
   };
 
   const choose = (entry: SearchEntry) => {
@@ -180,7 +177,6 @@ export function PortfolioSearch({ onOpenProject }: PortfolioSearchProps) {
   return (
     <div ref={rootRef} className="relative z-20 max-w-2xl pt-3">
       <div className="relative">
-        <SnowLedge name="search" />
         <div className="flex items-center gap-3 rounded-xl border border-[#D4D4D8] dark:border-[#3F3F46] bg-white dark:bg-[#111318] px-4 focus-within:ring-2 focus-within:ring-[#2563EB]">
           <Search className="h-4 w-4 shrink-0 text-[#71717A] dark:text-[#A1A1AA]" />
           <input

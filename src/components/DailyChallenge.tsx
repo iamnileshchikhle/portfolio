@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Check, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { DAILY_CHALLENGES } from '../data/dailyChallenges';
-import { SnowLedge } from './SnowLedge';
 
 const DAY_MS = 86_400_000;
 /** How far back visitors can browse. Never far enough to meet a repeat. */
@@ -36,7 +35,6 @@ export function DailyChallenge() {
       aria-labelledby="daily-heading"
       className="relative rounded-2xl border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#111318] p-6 md:p-8"
     >
-      <SnowLedge />
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2

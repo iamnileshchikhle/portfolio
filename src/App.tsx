@@ -12,10 +12,10 @@ import {
   MapPin,
   Menu,
   Moon,
+  PartyPopper,
   Phone,
   RefreshCw,
   Send,
-  Snowflake,
   Sun,
   X,
 } from 'lucide-react';
@@ -33,12 +33,10 @@ import { ProjectLightbox, type LightboxProject } from './components/ProjectLight
 import { ResumeModal } from './components/ResumeModal';
 import { DeployModal } from './components/DeployModal';
 import { DailyChallenge } from './components/DailyChallenge';
-import { NewYear } from './components/NewYear';
+import { NewYear, useCelebratedYear } from './components/NewYear';
 import { OpenToWork } from './components/OpenToWork';
 import { PortfolioSearch } from './components/PortfolioSearch';
 import { SlideSwitch } from './components/SlideSwitch';
-import { SnowLedge } from './components/SnowLedge';
-import { SnowScene } from './components/SnowScene';
 import {
   apiUrl,
   githubCacheUrl,
@@ -67,9 +65,10 @@ export default function App() {
       return false;
     }
   });
-  const [snowOn, setSnowOn] = useState(() => {
+  const newYear = useCelebratedYear();
+  const [fireworksOn, setFireworksOn] = useState(() => {
     try {
-      return window.localStorage.getItem('portfolio_snow') !== 'off';
+      return window.localStorage.getItem('portfolio_fireworks') !== 'off';
     } catch {
       return true;
     }
@@ -128,11 +127,11 @@ export default function App() {
     }
   };
 
-  const toggleSnow = () => {
-    const next = !snowOn;
-    setSnowOn(next);
+  const toggleFireworks = () => {
+    const next = !fireworksOn;
+    setFireworksOn(next);
     try {
-      window.localStorage.setItem('portfolio_snow', next ? 'on' : 'off');
+      window.localStorage.setItem('portfolio_fireworks', next ? 'on' : 'off');
     } catch {
       // the choice just won't be remembered
     }
@@ -352,19 +351,18 @@ export default function App() {
       icon={darkMode ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
     />
   );
-  const snowSwitch = (
+  const fireworksSwitch = newYear !== null && (
     <SlideSwitch
-      checked={snowOn}
-      onChange={toggleSnow}
-      label="Snow"
-      icon={<Snowflake className="h-3.5 w-3.5" />}
+      checked={fireworksOn}
+      onChange={toggleFireworks}
+      label="Fireworks"
+      icon={<PartyPopper className="h-3.5 w-3.5" />}
     />
   );
 
   return (
     <div className="min-h-screen print:min-h-0 bg-[#FAFAFA] dark:bg-[#0B0C0F] print:bg-white text-[#111111] dark:text-[#F4F4F5] transition-colors duration-200">
-      <SnowScene enabled={snowOn} dark={darkMode} />
-      <NewYear dark={darkMode} />
+      {newYear !== null && <NewYear year={newYear} fireworksOn={fireworksOn} dark={darkMode} />}
 
       {/* Top Navigation Bar — Strict 3-Zone Contract */}
       <header className="sticky top-0 z-40 print:hidden border-b border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA]/95 dark:bg-[#0B0C0F]/95 backdrop-blur-md">
@@ -393,10 +391,10 @@ export default function App() {
             ))}
           </nav>
 
-          {/* Zone 3: Snow and theme switches, primary action, menu button on small screens */}
+          {/* Zone 3: Fireworks and theme switches, primary action, menu button on small screens */}
           <div className="flex items-center gap-3 shrink-0">
             <div className="hidden sm:flex items-center gap-3">
-              {snowSwitch}
+              {fireworksSwitch}
               {themeSwitch}
             </div>
             <button
@@ -435,10 +433,12 @@ export default function App() {
                 </a>
               ))}
               <div className="sm:hidden mt-1 space-y-3 border-t border-[#E4E4E7] dark:border-[#27272A] pt-4 text-sm font-medium text-[#52525B] dark:text-[#A1A1AA]">
-                <div className="flex items-center justify-between">
-                  <span>Snow</span>
-                  {snowSwitch}
-                </div>
+                {fireworksSwitch && (
+                  <div className="flex items-center justify-between">
+                    <span>Fireworks</span>
+                    {fireworksSwitch}
+                  </div>
+                )}
                 <div className="flex items-center justify-between">
                   <span>Dark mode</span>
                   {themeSwitch}
@@ -911,7 +911,6 @@ export default function App() {
                 id={`credential-${cred.id}`}
                 className="relative flex flex-col justify-between rounded-2xl border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#111318] p-6"
               >
-                <SnowLedge />
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] tabular-nums">
                     <span>{cred.kind}</span>
@@ -1034,7 +1033,6 @@ export default function App() {
               onSubmit={handleContactSubmit}
               className="relative lg:col-span-7 rounded-2xl border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#111318] p-6 md:p-8 space-y-5"
             >
-              <SnowLedge />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label htmlFor="contact-name" className="block text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">

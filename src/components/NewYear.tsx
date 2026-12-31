@@ -1,63 +1,104 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-const LAST_DAY = 3;
-const STORAGE_KEY = 'portfolio_fireworks';
+/** Celebrate from 31 December to this day in January, on the visitor's own clock. */
+const LAST_DAY = 15;
+const WELCOME_MS = 3200;
+const WELCOME_KEY = 'portfolio_new_year_welcome';
 
-/** The new year being celebrated (1–3 January, visitor's own clock), or null. */
 const celebratedYear = (): number | null => {
   const now = new Date();
+  const isNewYearsEve = now.getMonth() === 11 && now.getDate() === 31;
   // Add ?preview=newyear to the address to see it on any other day.
-  if (new URLSearchParams(window.location.search).get('preview') === 'newyear') {
-    return now.getMonth() === 0 ? now.getFullYear() : now.getFullYear() + 1;
-  }
-  return now.getMonth() === 0 && now.getDate() <= LAST_DAY ? now.getFullYear() : null;
+  const isPreview = new URLSearchParams(window.location.search).get('preview') === 'newyear';
+  if (now.getMonth() === 0 && (now.getDate() <= LAST_DAY || isPreview)) return now.getFullYear();
+  return isNewYearsEve || isPreview ? now.getFullYear() + 1 : null;
 };
 
-/** Shows a greeting and fireworks at the start of January, then nothing. */
-export function NewYear({ dark }: { dark: boolean }) {
+/** The new year to celebrate, or null outside the season. */
+export function useCelebratedYear(): number | null {
   const [year, setYear] = useState(celebratedYear);
-  const [fireworksOn, setFireworksOn] = useState(() => {
-    try {
-      return window.localStorage.getItem(STORAGE_KEY) !== 'off';
-    } catch {
-      return true;
-    }
-  });
-
-  // Lets a page left open over midnight start celebrating, and stop later.
   useEffect(() => {
-    const timer = window.setInterval(() => setYear(celebratedYear()), 1000);
+    // Keeps a page that stays open for days in step with the calendar.
+    const timer = window.setInterval(() => setYear(celebratedYear()), 60_000);
     return () => window.clearInterval(timer);
   }, []);
+  return year;
+}
 
-  if (year === null) return null;
+interface NewYearProps {
+  year: number;
+  fireworksOn: boolean;
+  dark: boolean;
+}
 
-  const toggleFireworks = () => {
-    const next = !fireworksOn;
-    setFireworksOn(next);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next ? 'on' : 'off');
-    } catch {
-      // the choice just won't be remembered
-    }
-  };
-
+export function NewYear({ year, fireworksOn, dark }: NewYearProps) {
   return (
     <>
       {fireworksOn && <Fireworks dark={dark} />}
-      <div className="relative z-10 bg-[#12294D] text-white print:hidden">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 py-2 text-sm">
-          <p className="font-medium">Happy New Year {year}!</p>
-          <button
-            type="button"
-            onClick={toggleFireworks}
-            className="cursor-pointer py-1 underline decoration-white/50 underline-offset-4 hover:decoration-white"
-          >
-            {fireworksOn ? 'Stop the fireworks' : 'Start the fireworks'}
-          </button>
-        </div>
-      </div>
+      {fireworksOn && <Welcome year={year} />}
+      <p className="relative z-10 bg-[#12294D] px-6 py-2.5 text-center text-sm font-medium text-white text-balance print:hidden">
+        Happy New Year {year}! Wishing you a great year ahead.
+      </p>
     </>
+  );
+}
+
+/** Full-screen wish shown once per visit. Any click or key closes it early. */
+function Welcome({ year }: { year: number }) {
+  const [phase, setPhase] = useState<'open' | 'closing' | 'closed'>(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'closed';
+    try {
+      return window.sessionStorage.getItem(WELCOME_KEY) ? 'closed' : 'open';
+    } catch {
+      return 'open';
+    }
+  });
+
+  useEffect(() => {
+    if (phase === 'closed') return;
+    if (phase === 'closing') {
+      const timer = window.setTimeout(() => setPhase('closed'), 500);
+      return () => window.clearTimeout(timer);
+    }
+    try {
+      window.sessionStorage.setItem(WELCOME_KEY, 'seen');
+    } catch {
+      // it may show again on reload
+    }
+    const close = () => setPhase('closing');
+    const timer = window.setTimeout(close, WELCOME_MS);
+    window.addEventListener('keydown', close);
+    window.addEventListener('wheel', close, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('keydown', close);
+      window.removeEventListener('wheel', close);
+    };
+  }, [phase]);
+
+  if (phase === 'closed') return null;
+
+  return (
+    <div
+      onClick={() => setPhase('closing')}
+      className={`fixed inset-0 z-50 flex cursor-pointer items-center justify-center bg-[#0A1730] px-6 text-center text-white transition-opacity duration-500 print:hidden ${
+        phase === 'closing' ? 'pointer-events-none opacity-0' : 'opacity-100'
+      }`}
+    >
+      <Fireworks dark lively />
+      <div className="relative z-10">
+        <p className="font-display text-[clamp(2.5rem,8vw,6rem)] font-bold leading-[1.05] tracking-tight text-balance">
+          Happy New Year {year}
+        </p>
+        <p className="mt-4 text-lg text-white/85 text-balance">Wishing you a great year ahead, from Nilesh</p>
+      </div>
+      <button
+        type="button"
+        className="absolute bottom-8 z-10 cursor-pointer px-4 py-2 text-sm text-white/85 underline decoration-white/50 underline-offset-4 hover:text-white"
+      >
+        Go to portfolio
+      </button>
+    </div>
   );
 }
 
@@ -82,7 +123,13 @@ interface Rocket {
 const LIGHT_COLORS = ['#2563EB', '#D97706', '#DB2777', '#059669', '#7C3AED'];
 const DARK_COLORS = ['#60A5FA', '#FBBF24', '#F472B6', '#34D399', '#C4B5FD'];
 
-function Fireworks({ dark }: { dark: boolean }) {
+interface FireworksProps {
+  dark: boolean;
+  /** Launch faster and ignore scrolling, for the welcome screen. */
+  lively?: boolean;
+}
+
+function Fireworks({ dark, lively = false }: FireworksProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -96,7 +143,7 @@ function Fireworks({ dark }: { dark: boolean }) {
     let height = 0;
     let rockets: Rocket[] = [];
     let sparks: Spark[] = [];
-    let untilNext = 0.4;
+    let untilNext = lively ? 0 : 0.4;
     let previous = performance.now();
     let frame = 0;
 
@@ -114,13 +161,13 @@ function Fireworks({ dark }: { dark: boolean }) {
       rockets.push({
         x: width * (0.06 + Math.random() * 0.88),
         y: height,
-        vy: -(height - burstAt) / 1.1,
+        vy: -(height - burstAt) / (lively ? 0.7 : 1.1),
         burstAt,
         color: colors[Math.floor(Math.random() * colors.length)],
       });
     };
 
-    const burst = ({ x, y, color }: Rocket) => {
+    const burst = ({ x, y, color }: Pick<Rocket, 'x' | 'y' | 'color'>) => {
       const count = width < 640 ? 34 : 60;
       const speed = width < 640 ? 150 : 250;
       for (let i = 0; i < count; i++) {
@@ -138,6 +185,18 @@ function Fireworks({ dark }: { dark: boolean }) {
       }
     };
 
+    // Clicking an empty part of the page sets one off there.
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest('a, button, input, textarea, article, header, [role="dialog"]')) return;
+      burst({
+        x: event.clientX,
+        y: event.clientY,
+        color: colors[Math.floor(Math.random() * colors.length)],
+      });
+    };
+
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - previous) / 1000);
       previous = now;
@@ -145,9 +204,9 @@ function Fireworks({ dark }: { dark: boolean }) {
 
       // Only celebrate over the opening screen, so the rest stays easy to read.
       untilNext -= dt;
-      if (untilNext <= 0 && window.scrollY < height * 0.7) {
+      if (untilNext <= 0 && (lively || window.scrollY < height * 0.7)) {
         launch();
-        untilNext = 1 + Math.random() * 1.2;
+        untilNext = lively ? 0.22 : 1 + Math.random() * 1.2;
       }
 
       rockets = rockets.filter((rocket) => {
@@ -186,12 +245,14 @@ function Fireworks({ dark }: { dark: boolean }) {
 
     resize();
     window.addEventListener('resize', resize);
+    if (!lively) window.addEventListener('pointerdown', onPointerDown);
     frame = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('pointerdown', onPointerDown);
     };
-  }, [dark]);
+  }, [dark, lively]);
 
   return (
     <canvas
